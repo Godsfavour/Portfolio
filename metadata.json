@@ -1,0 +1,6 @@
+{
+  "name": "Godsfavour Innocent — Portfolio & Editorial CMS",
+  "description": "Personal portfolio and Supabase-backed editorial CMS for Godsfavour Innocent, Full-Stack Developer, AI Solutions Developer, and Technology Entrepreneur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

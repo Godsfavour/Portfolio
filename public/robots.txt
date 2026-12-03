@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://godsfavour.faiiya.com.ng/sitemap.xml

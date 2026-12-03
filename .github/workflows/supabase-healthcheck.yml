@@ -1,0 +1,39 @@
+# Optional best-effort availability monitor for Supabase.
+# Uses ONLY the public anon key to invoke the harmless read-only health_check() RPC.
+# NEVER put SUPABASE_SERVICE_ROLE_KEY in this workflow.
+# Note: This is a best-effort health check and is NOT guaranteed to prevent
+# Supabase Free Plan inactivity pauses. Upgrade to a paid Supabase plan when
+# continuous uptime becomes business-critical.
+
+name: Supabase Availability Health Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 */3 * *'
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call read-only health_check RPC
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Missing SUPABASE_URL or SUPABASE_ANON_KEY repository secrets."
+            exit 1
+          fi
+          HTTP_STATUS=$(curl -sS -o /tmp/health.json -w "%{http_code}" \
+            -X POST "${SUPABASE_URL%/}/rest/v1/rpc/health_check" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          cat /tmp/health.json
+          echo ""
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "Supabase health check failed with HTTP ${HTTP_STATUS}"
+            exit 1
+          fi

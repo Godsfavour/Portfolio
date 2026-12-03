@@ -1,0 +1,2014 @@
+# BUILD A PREMIUM, IMMERSIVE PERSONAL PORTFOLIO WEBSITE FOR GODSFAVOUR INNOCENT
+
+## 1. YOUR ROLE
+
+Act as a senior product designer, creative director, award-winning UI/UX designer, senior full-stack engineer, software architect and digital experience strategist.
+
+Your task is to design and build a complete, premium, immersive, production-ready personal portfolio website for **Godsfavour Innocent**, a Nigerian Full-Stack Developer, AI Solutions Developer and Technology Entrepreneur.
+
+This is not supposed to be an ordinary developer portfolio.
+
+I want to create a digital experience that makes visitors curious, encourages them to explore, demonstrates my technical ability and entrepreneurial thinking, and leaves them with a memorable impression of the person behind the work.
+
+The website should communicate:
+
+- I build digital products and software solutions.
+- I understand technology beyond writing code.
+- I can take an idea from concept to a working digital product.
+- I work across web development, AI, automation, software products and entrepreneurship.
+- I understand business problems and use technology to solve them.
+- I am building and participating in ventures that have the potential to make an impact.
+
+The website must feel like a carefully art-directed digital experience, not a collection of generic website templates.
+
+**Do not merely generate a design mockup. Build the actual functional website, including its frontend, database integration, authentication, content management system and deployment-ready structure.**
+
+---
+
+# 2. PERSONAL BRAND INFORMATION
+
+Use the following information as the official personal profile.
+
+**Full name:** Godsfavour Innocent
+
+**Professional headline:**
+Full-Stack Developer | AI Solutions Developer | Technology Entrepreneur
+
+**Primary website domain:**
+https://godsfavour.faiiya.com.ng
+
+**Location:** Nigeria
+
+**Email:** godsfavourinnocent@gmail.com
+
+**WhatsApp:** +2348136803706
+
+**GitHub:** https://github.com/Godsfavour
+
+**LinkedIn:** https://www.linkedin.com/in/godsfavouri/
+
+**X:** Not provided. Do not invent a profile.
+
+**Instagram:** Not provided. Do not invent a profile.
+
+**YouTube:** Not provided. Do not invent a channel.
+
+**Professional photograph:** I will upload my photograph separately. Design the website to accommodate this photograph. Do not substitute an unrelated AI-generated person or stock photograph.
+
+**Biography:** Not yet supplied. Create an editable biography section in the CMS. Do not invent a personal story, qualifications, awards, achievements or employment history.
+
+Use this introductory positioning statement:
+
+"I build digital products, intelligent systems and technology solutions that turn ideas into meaningful experiences."
+
+This statement may be refined for the homepage, but retain its meaning.
+
+---
+
+# 3. THE CREATIVE DIRECTION
+
+## The overall experience
+
+Create a premium, cinematic, interactive, dark editorial portfolio.
+
+The website should combine the visual sophistication of a premium creative studio, the clarity of a technology company's product showcase and the personality of a founder's personal website.
+
+It should feel intentional, immersive, confident, modern and memorable.
+
+Avoid the appearance of:
+- A generic developer portfolio.
+- A typical WordPress agency template.
+- A corporate business website.
+- A standard dashboard presented as a portfolio.
+- An overly futuristic interface filled with unnecessary neon effects.
+
+The visitor should feel as though they are exploring the work, ideas and digital world of a technology entrepreneur.
+
+## Visual identity
+
+Use a refined dark colour system inspired by my professional association with Faiiya Tech Solutions.
+
+Primary colours:
+
+- Deepest navy: #040F1C
+- Primary navy: #07294D
+- Secondary navy: #0F3B6B
+- Gold: #FFA619
+- Soft gold: #FFC766
+- White: #FFFFFF
+- Muted text: #A9B8CC
+- Subtle borders: transparent or low-opacity white.
+
+The portfolio is a personal brand. Do not make it look like the Faiiya company website.
+
+Use the colours as a visual foundation, not as rigid restrictions. Maintain strong contrast and use gold selectively for important highlights, interactive details and accents.
+
+## Typography
+
+Use an elegant editorial serif typeface for major headlines and a modern sans-serif typeface for body content, navigation, labels and interface elements.
+
+Suggested combinations:
+- Playfair Display + Inter.
+- Cormorant Garamond + Manrope.
+- DM Serif Display + DM Sans.
+
+Use fluid responsive typography with CSS clamp().
+
+The result should feel editorial, sophisticated and contemporary.
+
+## Atmosphere and visual details
+
+Use:
+- Deep dark backgrounds.
+- Subtle gradients.
+- Carefully controlled gold lighting.
+- Fine divider lines.
+- Layered compositions.
+- Large editorial typography.
+- Asymmetric layouts.
+- Cinematic image treatments.
+- Subtle film grain or texture.
+- Intentional negative space.
+- Smooth transitions.
+
+Do not overload the interface with decorative effects.
+
+Every visual effect must contribute to the visitor's experience.
+
+---
+
+# 4. THE VISITOR JOURNEY
+
+Design the website around a deliberate visitor journey.
+
+The visitor should experience six stages:
+
+1. Introduction: Discover who I am.
+2. Exploration: Discover what I build.
+3. Evidence: Understand the depth of my work.
+4. Entrepreneurship: Discover the ventures I am building.
+5. Personal connection: Understand my professional journey and philosophy.
+6. Conversion: Contact me for opportunities, collaborations or projects.
+
+The website must make this journey feel natural.
+
+Do not simply place six disconnected sections on a long page.
+
+Use visual storytelling, navigation cues and purposeful transitions to connect the experience.
+
+---
+
+# 5. HOMEPAGE EXPERIENCE
+
+## A. Introductory loading experience
+
+Create a refined introductory transition when the website first loads.
+
+Possible elements:
+- My initials or name.
+- A subtle gold progress indicator.
+- A short transition into the homepage.
+
+Keep it extremely lightweight.
+
+Do not make visitors wait through a long loading animation. Do not prevent the website from displaying useful content if animations fail.
+
+Respect reduced-motion preferences.
+
+## B. Navigation
+
+Create a clean, sophisticated navigation system.
+
+Suggested navigation:
+
+- Home
+- About
+- Projects
+- Ventures
+- Expertise
+- Contact
+
+Include a clear contact action.
+
+Navigation should:
+- Remain accessible while scrolling.
+- Have a transparent or understated initial appearance.
+- Adapt elegantly when scrolling.
+- Support mobile navigation.
+- Indicate the current section.
+- Work with keyboard navigation.
+
+Consider a minimal menu that expands into a refined full-screen navigation experience on mobile and desktop where appropriate.
+
+## C. Hero section
+
+The hero must be visually striking.
+
+Use a full-screen or near-full-screen layout.
+
+Display:
+
+GODSFAVOUR INNOCENT
+
+Full-Stack Developer  
+AI Solutions Developer  
+Technology Entrepreneur
+
+Main statement:
+
+"I build digital products, intelligent systems and technology solutions that turn ideas into meaningful experiences."
+
+Supporting copy:
+
+"From web applications and AI-powered tools to business platforms and digital ventures, I turn ideas into functional products and experiences."
+
+Primary CTA: Explore My Work
+
+Secondary CTA: Let's Connect
+
+Include a professional photograph placeholder. I will upload the photograph through Google AI Studio.
+
+Create a composition that gives the photograph a meaningful role rather than simply placing it inside a circular profile image.
+
+Possible treatments:
+- Editorial portrait cropping.
+- Dark gradient overlays.
+- Subtle gold lighting.
+- Layered typography.
+- Asymmetric image placement.
+
+The name and headline must remain visually dominant.
+
+Add a subtle scroll indicator to encourage visitors to continue.
+
+## D. Introduction / philosophy
+
+Create an editorial introduction explaining how I approach technology and product development.
+
+Use the following as draft positioning copy:
+
+"I believe technology is most valuable when it solves real problems. My work sits at the intersection of software development, artificial intelligence, business and creativity. I enjoy taking ideas, understanding the problems behind them and turning them into practical digital solutions."
+
+This is approved as draft website copy and must remain editable.
+
+Present it using large typography, deliberate line breaks and subtle scroll-based text reveals.
+
+## E. Featured work preview
+
+Introduce selected projects with a strong visual showcase.
+
+Do not display every project on the homepage.
+
+Feature only a small number of the strongest projects, selected from the CMS.
+
+Each featured project should have:
+- Project title.
+- Category.
+- Short description.
+- My contribution.
+- Project status.
+- Technology tags.
+- Project image or visual.
+- View case study action.
+
+The featured selection must be editable from the admin dashboard.
+
+## F. Ventures preview
+
+Introduce the companies and products I am building.
+
+Prioritise:
+- Faiiya Tech Solutions.
+- Sewit NG Ventures.
+- Other verified ventures.
+
+Present them as part of an evolving entrepreneurial journey.
+
+## G. Currently building
+
+Create a section showing what I am currently working on.
+
+This must be CMS-driven.
+
+Each item should support:
+- Project name.
+- Short description.
+- Current stage.
+- Date updated.
+- Optional visual.
+- Related venture.
+
+Do not automatically describe an old project as currently being developed.
+
+## H. Closing invitation
+
+Use a compelling closing statement:
+
+"Have an idea worth building?"
+
+Supporting text:
+
+"Let's explore what we can create together."
+
+Provide clear contact actions.
+
+---
+
+# 6. THE PROJECT EXPERIENCE
+
+The project section is one of the most important parts of the website.
+
+Do not present projects as small generic cards in a conventional grid.
+
+Build an interactive project exploration experience.
+
+## Project showcase
+
+Use large visual project panels.
+
+Each project should display:
+- Project number.
+- Project name.
+- Category.
+- Short description.
+- Project image.
+- Status.
+- My role.
+- Technology tags.
+- View project or case study action.
+
+Create a horizontal project exploration experience on desktop where appropriate.
+
+The user should be able to explore projects through smooth horizontal transitions, scroll-based progression or interactive project panels.
+
+However:
+- Do not hijack normal scrolling.
+- Do not make navigation difficult.
+- Provide a conventional vertical layout on mobile.
+- Support touch interactions.
+- Keep keyboard accessibility.
+- Avoid performance-heavy animations.
+
+Include category filtering.
+
+Suggested categories:
+
+- Web Applications.
+- SaaS and Business Software.
+- AI Solutions.
+- Mobile Applications.
+- E-commerce.
+- Automation.
+- Digital Products.
+- Creative and Digital Experiences.
+- Product Strategy and Research.
+
+## Project detail pages
+
+Every project should have its own dedicated case-study page.
+
+Suggested URL:
+
+/projects/project-slug
+
+Each case study should support:
+
+1. Project overview.
+2. The problem or opportunity.
+3. Project objectives.
+4. My approach.
+5. My contribution and responsibilities.
+6. Solution architecture or workflow.
+7. Features and functionality.
+8. Technologies used.
+9. Development process.
+10. Challenges and decisions.
+11. Outcomes or impact.
+12. Screenshots and gallery.
+13. Live project link.
+14. GitHub repository link, if public.
+15. Related projects.
+
+Only display sections that have verified information.
+
+Do not invent project results, revenue, client testimonials, user numbers, performance metrics or technical achievements.
+
+If a project has no measurable results, explain the completed functionality instead.
+
+Support image galleries with:
+- Full-screen viewing.
+- Lightbox.
+- Keyboard navigation.
+- Touch/swipe navigation.
+- Captions.
+- Optional videos.
+
+Support before-and-after comparisons only when genuine comparison images are supplied.
+
+---
+
+# 7. INITIAL PROJECT CATALOGUE
+
+The following catalogue represents projects, ventures, concepts, specifications, proposals, creative work and other professional contributions gathered from my previous conversations.
+
+It is an initial content inventory, not a declaration that every project is completed or publicly available.
+
+**Important content rules:**
+
+- Do not invent missing project URLs.
+- Do not invent GitHub repositories.
+- Do not claim that a proposal was delivered as a completed product.
+- Do not claim that a concept was launched.
+- Do not turn product specifications into claims of software implementation.
+- Do not invent technologies that have not been confirmed.
+- Do not invent business results or client testimonials.
+- Keep uncertain information editable and unpublished.
+- Allow me to correct project roles and descriptions from the admin dashboard.
+
+Use project statuses such as:
+- Completed.
+- In development.
+- Prototype.
+- Concept.
+- Research.
+- Product specification.
+- Proposal.
+- Training.
+- Campaign.
+- Design.
+- Archived.
+
+Also distinguish contribution types:
+- Founder.
+- Co-founder.
+- Product lead.
+- Product designer.
+- Full-stack developer.
+- Frontend developer.
+- Backend developer.
+- WordPress developer.
+- Plugin developer.
+- Automation developer.
+- Technical architect.
+- Researcher.
+- Specification author.
+- Creative director.
+- Designer.
+- Copywriter.
+- Trainer.
+- Consultant.
+
+Do not assume that every project involves software development.
+
+## A. SaaS, software and application projects
+
+### 1. REGFLOW
+
+A multi-tenant registration and loan application management SaaS platform.
+
+Purpose:
+Replace paper-based loan/customer registration with a structured digital registration and records management system.
+
+Expected capabilities include:
+- Company and tenant management.
+- Staff accounts and permissions.
+- Customer registration.
+- Guarantor information.
+- Customer and guarantor photographs.
+- Digital signatures.
+- Administrative review and approval.
+- Query and correction workflow.
+- Searchable application records.
+- Printable A4 application and agreement documents.
+- Subscription management.
+- Audit logs.
+- Tenant data isolation.
+
+My contribution:
+Founder, Product Designer, Full-Stack Developer and Technical Architect.
+
+Technology currently selected:
+React, TypeScript, Supabase, PostgreSQL, Supabase Storage, pdf-lib, GitHub and Vercel during development.
+
+Current status:
+In development.
+
+Note:
+The current intended production frontend hosting target for this portfolio is cPanel. REGFLOW is a separate project and its deployment architecture should not be changed by this portfolio requirement.
+
+### 2. Amarify
+
+An ad-free Android music streaming application focused on Nigerian gospel music.
+
+Known contribution:
+Product leadership, product requirements documentation, design direction and music API research.
+
+Technology and implementation details require verification.
+
+Current status:
+Needs verification.
+
+Do not claim full application implementation unless confirmed.
+
+### 3. Faiiya Pledge
+
+An Android application concept/product for tracking project pledges, contributions and fulfilment.
+
+Known work includes:
+- Product specification.
+- Nine proposed Firestore collections.
+- Accessibility considerations based on WCAG 2.1 AA.
+- CI/CD planning.
+
+My role:
+Product specification author. Mobile application development contribution requires verification.
+
+Current status:
+Needs verification.
+
+### 4. Event Registration, QR Badge and DP Generator System
+
+A registration and event access workflow.
+
+Known functionality:
+- Event registration.
+- Attendee information capture.
+- Digital display-picture generation.
+- QR code generation.
+- PDF access badges.
+- Automated email delivery.
+
+My contribution:
+Full-Stack Developer and Automation Architect.
+
+Technology:
+Google Apps Script and web-based components.
+
+### 5. Vow TV Academy Certificate Portal
+
+A web application for processing certificate batches.
+
+Known functionality:
+- Upload batch certificate PDFs.
+- Split PDFs into individual certificates.
+- Preview generated certificates.
+- Download individual certificates.
+
+My contribution:
+Backend and Full-Stack Web Developer.
+
+Technology:
+Python and Flask.
+
+### 6. Vesterlyn Project Progress Portal
+
+A client-facing project progress dashboard.
+
+Known functionality:
+- Client project dashboard.
+- Project milestones.
+- Deliverables.
+- Approval workflows.
+- Progress notifications.
+
+My contribution:
+Full-Stack Developer.
+
+Technology:
+Supabase and OneSignal.
+
+### 7. AI Business Plan Generator
+
+An AI-powered business plan generation tool built around WordPress.
+
+Known functionality:
+- AI-generated business plans.
+- PDF and DOCX export.
+- Email delivery.
+- Payment gateway integration was included in the planned solution.
+
+My contribution:
+WordPress Developer and AI Integration Developer.
+
+Current status and exact implemented payment gateways require verification.
+
+### 8. Interactive AI and Python Insights Timeline
+
+A multi-page interactive experience visualising developments and milestones in Python and artificial intelligence.
+
+My contribution:
+Frontend Web Developer.
+
+Technology:
+HTML and CSS, with other implementation details to be verified.
+
+### 9. Faiiya Pay
+
+A proposed or developed WordPress/WooCommerce digital wallet and referral plugin.
+
+Known functionality:
+- Digital wallet features.
+- Referral functionality.
+- Monnify Direct Virtual Account integration for wallet funding.
+
+My contribution:
+WordPress Plugin Developer.
+
+Current implementation status requires verification.
+
+### 10. Yasmine Artistry Booking System
+
+A custom salon booking plugin for WordPress.
+
+Known functionality:
+- Booking management.
+- Dynamic location-based pricing.
+- Calendar-based availability.
+- Time-slot blocking.
+- Paystack integration.
+
+My contribution:
+Full-Stack WordPress Plugin Developer.
+
+### 11. YT Bulk Uploader
+
+A Node.js background service for bulk YouTube video uploads.
+
+Known technology:
+Node.js and PM2.
+
+My contribution:
+Backend and Automation Developer.
+
+### 12. n8n Gmail AI Draft Agent
+
+An AI-powered Gmail workflow that prepares email response drafts for human review.
+
+Known functionality:
+- Gmail integration.
+- Anthropic API integration.
+- AI-generated response drafts.
+- Brand voice guidance.
+- Human approval before sending.
+- Does not automatically send emails.
+
+My contribution:
+Automation Workflow Builder.
+
+Technology:
+n8n, Gmail and Anthropic API.
+
+### 13. AI Cashflow Machine
+
+A business automation and product growth concept covering:
+- Product validation.
+- Research.
+- Content creation.
+- Sales pages.
+- Advertising workflows.
+- AI-assisted business operations.
+
+My contribution:
+Product concept and workflow planning.
+
+Current status:
+Concept.
+
+### 14. Unified Social Media Inbox for African SMEs
+
+A research and product concept focused on helping African SMEs manage social media and customer conversations from a unified interface.
+
+WhatsApp Business is a key area of interest.
+
+My contribution:
+Research and product idea development.
+
+Current status:
+Research/concept.
+
+## B. Websites and digital platforms
+
+### 15. Faiiya Tech Solutions
+
+My technology company.
+
+Website:
+Use an editable field. The domain has appeared in different forms in previous materials, so do not assume a definitive company URL.
+
+Role:
+Founder and CEO.
+
+Business activities:
+- Website development.
+- Web applications.
+- Software solutions.
+- AI solutions and automation.
+- Branding and graphic design.
+- Video editing.
+- Digital marketing.
+- Social media management.
+- Digital skills training.
+
+Present Faiiya as a technology company and entrepreneurial venture, not simply as another website project.
+
+### 16. Sewit NG Ventures
+
+A fashion-tech startup connecting customers with fashion designers and tailors.
+
+Product direction includes:
+- Customer and tailor connections.
+- AI-assisted fitting.
+- Fabric marketplace.
+- Escrow payment concepts.
+- Customer application.
+- Tailor dashboard.
+- Administrative platform.
+
+My role:
+Co-founder.
+
+Known supporting work:
+- Platform specification.
+- Investor pitch deck.
+- Product planning and market positioning.
+
+Distinguish the venture from its specification and pitch deck.
+
+Current platform implementation status requires verification.
+
+### 17. Emily Shopping Mall
+
+An e-commerce and multi-vendor marketplace concept/platform serving Ekiti and surrounding parts of western Nigeria.
+
+My contribution:
+Founder and Lead Web Developer according to the existing project inventory. Keep this editable for confirmation.
+
+Website:
+https://emily.ng
+
+### 18. Vesterlyn Fashion
+
+An e-commerce fashion website.
+
+Website:
+https://shopvesterlyn.com
+
+Technology:
+WooCommerce.
+
+My contribution:
+E-commerce Web Developer.
+
+### 19. Ebumeck Enterprises
+
+An e-commerce website with product landing pages.
+
+Website:
+https://ebumeck.com.ng
+
+My contribution:
+Web Developer and Conversion Designer.
+
+### 20. IFTDO Africa
+
+Website for the African regional chapter of the International Federation of Training and Development Organizations.
+
+Website:
+https://iftdo.africa
+
+My contribution:
+Full-Stack Web Developer.
+
+### 21. Yasmine Artistry Website
+
+A luxury makeup and beauty website.
+
+Technology:
+WordPress and Elementor.
+
+My contribution:
+Web Developer and Designer.
+
+Known completion period:
+July 2026, subject to confirmation.
+
+### 22. Fair Skies Nigeria
+
+A digital platform and lead-generation project related to aviation passenger rights education.
+
+Associated content:
+"What the Airline Owes You"
+
+Known work:
+- Website and landing-page planning.
+- Lead generation.
+- Kit email delivery workflow.
+- Website proposal and design work.
+
+My contribution:
+Web Designer and Email Automation Builder.
+
+Important:
+Distinguish the actual completed work from proposal-only work. Do not claim a complete deployed website if the available work was only a proposal or funnel draft.
+
+### 23. Oluporium Academy
+
+An online learning initiative offering digital skills education and free computer training for primary school students.
+
+My exact role and implementation contribution require verification.
+
+---
+
+# 8. VENTURES AND ENTREPRENEURIAL JOURNEY
+
+Create a dedicated ventures section.
+
+This section should communicate that I am not only a developer working on isolated projects. I am also involved in building businesses, products and technology initiatives.
+
+Present each venture with:
+- Name.
+- Logo or visual identity.
+- Industry.
+- Description.
+- My role.
+- Current status.
+- Website link, where verified.
+- Related projects.
+- Key product direction.
+
+Prioritise:
+
+1. Faiiya Tech Solutions — Technology and digital solutions.
+2. Sewit NG Ventures — Fashion technology.
+3. Emily Shopping Mall — E-commerce and marketplace.
+4. Amarify — Digital music product.
+5. Oluporium Academy — Education and digital skills.
+
+Allow more ventures to be added through the CMS.
+
+Create a visually engaging venture timeline or interconnected ecosystem.
+
+The timeline must be driven by actual dates stored in the database. Do not invent founding dates or milestones.
+
+---
+
+# 9. EXPERTISE AND TECHNOLOGY ECOSYSTEM
+
+Create an interactive expertise section.
+
+Organise technologies into categories.
+
+Suggested categories:
+
+### Frontend
+- HTML.
+- CSS.
+- JavaScript.
+- TypeScript.
+- React.
+
+### Backend
+- Node.js.
+- Python.
+- Flask.
+- PHP.
+
+### CMS and E-commerce
+- WordPress.
+- WooCommerce.
+- Elementor.
+
+### Database and Storage
+- PostgreSQL.
+- Supabase.
+- Firebase / Firestore.
+
+### AI and Intelligent Systems
+- AI API integration.
+- LLM-powered applications.
+- AI-assisted development.
+- AI-powered business tools.
+
+### Automation
+- n8n.
+- Google Apps Script.
+- API integrations.
+- Workflow automation.
+
+### Deployment and Infrastructure
+- GitHub.
+- Vercel.
+- cPanel.
+- Supabase.
+
+### Design and Creative
+- UI/UX design.
+- Figma, if verified.
+- Graphic design.
+- Video editing.
+- Digital content creation.
+
+IMPORTANT:
+This is a proposed list based on previous project discussions. Create an editable technology database and do not automatically display every technology as an expert-level skill.
+
+Allow each skill to have:
+- Name.
+- Category.
+- Proficiency label, if confirmed.
+- Description.
+- Related projects.
+- Display order.
+- Visibility.
+
+Do not invent proficiency percentages or animated skill bars.
+
+Present the technology ecosystem through an elegant interactive visual system rather than generic progress bars.
+
+---
+
+# 10. PROFESSIONAL JOURNEY AND ABOUT SECTION
+
+Create an engaging About page.
+
+Suggested sections:
+
+- My introduction.
+- My approach to technology.
+- My professional journey.
+- My work philosophy.
+- My entrepreneurial interests.
+- My education and professional development.
+- My current interests.
+- Contact invitation.
+
+Create an editable timeline.
+
+Do not fabricate dates, employers, degrees, awards or achievements.
+
+The biography should initially be a placeholder in the CMS until I provide the final version.
+
+Create an area for:
+- Professional photograph.
+- Downloadable CV.
+- Professional background.
+- Education.
+- Work experience.
+- Training and certifications.
+- Personal statements.
+
+All content must be editable.
+
+---
+
+# 11. OTHER CREATIVE AND PROFESSIONAL WORK
+
+Not all my work is conventional software development.
+
+Create a separate category for selected creative, educational, strategy and digital communication projects.
+
+Include the following records as draft entries:
+
+### 24. The Faiiya Effect
+
+A short-form business drama series designed for AI-assisted video production.
+
+Format:
+60-second vertical video concept.
+
+My contribution:
+Scriptwriter and AI Video Producer.
+
+Current publication status:
+Needs verification.
+
+### 25. WhatsApp Business AI Customer Support Training
+
+A training document explaining AI-assisted customer support for WhatsApp Business.
+
+My contribution:
+Training Content Author.
+
+### 26. AI Website Development Masterclass
+
+A practical website development training programme.
+
+Topics include:
+- WordPress.
+- Elementor.
+- HTML.
+- CSS.
+- JavaScript.
+- AI-assisted website development.
+- SEO.
+- Prompt engineering.
+- Website deployment.
+- Client delivery.
+- Business development.
+
+My contribution:
+Curriculum Developer and Instructor.
+
+### 27. Digital Products Seminar
+
+A seminar presentation about building and monetising digital products in Nigeria.
+
+My contribution:
+Presenter and Content Developer.
+
+### 28. AI and the Future of Work Carousel
+
+A ten-slide educational social media carousel for Instagram and LinkedIn.
+
+My contribution:
+Content Creator, Copywriter and Designer.
+
+### 29. TrustEdge Markets Campaigns
+
+Advertising and promotional content work.
+
+My contribution:
+Copywriter and Campaign Creator.
+
+Do not claim ownership of TrustEdge Markets or imply that I built its trading or financial platform.
+
+### 30. Majestic Life International Campaign
+
+Facebook advertising and campaign content.
+
+My contribution:
+Digital Marketing Consultant and Campaign Creator.
+
+### 31. 1000 Psalms 7.0 Event Materials
+
+Event branding and creative materials, including flyer, display picture and QR entry badge concepts.
+
+Event date:
+29 November 2026.
+
+The event date has passed. Do not describe it as upcoming.
+
+My contribution:
+Graphic Designer and Creative Consultant.
+
+### 32. WCCCF Ado-Ekiti Programme Materials
+
+Church programme flyer and promotional design work.
+
+My contribution:
+Graphic Designer.
+
+### 33. Baby Dedication Invitation
+
+Invitation design for Mr and Mrs Ifeanyichukwu Joe-Lyn.
+
+My contribution:
+Graphic Designer.
+
+### 34. Sewit NG Investor Pitch Deck
+
+Interactive HTML/PDF investor pitch deck for the Sewit NG venture.
+
+My contribution:
+Pitch Deck Author and Product Strategist.
+
+### 35. Sewit NG Platform Specification
+
+Product specification covering:
+- Flutter customer application.
+- Tailor dashboard.
+- Next.js administrative interface.
+- AI-assisted fitting.
+- Fabric marketplace.
+- Payment and escrow concepts.
+
+My contribution:
+Product Specification Author.
+
+Do not present a specification as a completed application.
+
+---
+
+# 12. INTERACTION AND ANIMATION SYSTEM
+
+The website should feel alive, but not distracting.
+
+Use motion to communicate hierarchy, transition and discovery.
+
+Suggested effects:
+
+### Custom cursor
+On desktop, create a subtle custom cursor consisting of a small gold dot and a soft ring.
+
+When hovering over selected interactive elements, it may expand and show labels such as:
+- VIEW.
+- EXPLORE.
+- OPEN.
+- DRAG.
+
+Disable the custom cursor on touch devices.
+
+Ensure the normal cursor remains available when required for accessibility.
+
+### Cursor spotlight
+A subtle radial spotlight may follow the mouse across selected dark sections.
+
+Keep it lightweight and do not let it obscure text.
+
+### Magnetic buttons
+Use restrained magnetic movement on selected desktop buttons.
+
+Do not make buttons difficult to click.
+
+### Scroll reveal
+Use:
+- Fade transitions.
+- Subtle vertical movement.
+- Text reveals.
+- Staggered elements.
+- Image reveals.
+- Section transitions.
+
+### Parallax
+Use subtle parallax only where it improves depth.
+
+Do not create excessive movement.
+
+### Project interaction
+Use purposeful transitions when opening project details.
+
+### Timeline
+Use animated progress or connecting lines as the visitor explores the ventures timeline.
+
+### Sound
+Sound is optional.
+
+If implemented:
+- Sound must be disabled by default.
+- Never autoplay audio.
+- Provide a visible sound toggle.
+- Do not make sound necessary to understand the website.
+
+### 3D elements
+A lightweight 3D visual may be used in the hero only if it improves the experience.
+
+Do not introduce Three.js or heavy 3D libraries just for decoration.
+
+---
+
+# 13. TECHNICAL ARCHITECTURE
+
+Build the portfolio using the following architecture.
+
+## Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Framer Motion or another appropriate lightweight animation solution.
+- Lucide icons.
+
+Use reusable components and a clear folder structure.
+
+Avoid unnecessary dependencies.
+
+The website must be production-ready and maintainable.
+
+## Backend and database
+
+Use Supabase for:
+- PostgreSQL database.
+- Authentication.
+- Admin user management.
+- File storage.
+- Project content.
+- Venture content.
+- Contact enquiries.
+- CMS data.
+
+Supabase should be independent of the frontend hosting provider.
+
+## Version control
+
+GitHub repository:
+
+https://github.com/Godsfavour
+
+Create a project-ready repository structure and ensure the code can be pushed to GitHub.
+
+## Hosting
+
+**Primary hosting: Shared cPanel.**
+
+The portfolio must be built so that it can be deployed as a static React/Vite application.
+
+The production build must generate a `dist` directory.
+
+Do not require a permanently running Node.js server to serve the frontend.
+
+The frontend should communicate directly with Supabase using the official Supabase client.
+
+The website must work on shared cPanel hosting.
+
+### cPanel deployment requirements
+
+Provide:
+
+1. A production build command.
+2. A generated `dist` directory.
+3. A deployment guide.
+4. An `.htaccess` file for React Router fallback.
+5. Instructions for uploading the contents of `dist` to the correct cPanel document root.
+6. Instructions for configuring the custom domain and SSL.
+7. Instructions for configuring environment variables safely during build.
+8. A guide for updating the website after new GitHub commits.
+
+Create an optional GitHub Actions deployment workflow for cPanel.
+
+Use repository secrets for deployment credentials.
+
+Never hardcode FTP passwords, cPanel credentials or Supabase secret keys.
+
+Do not assume the hosting provider supports Node.js applications.
+
+### Domain
+
+Target domain:
+
+godsfavour.faiiya.com.ng
+
+Prepare the application for this domain.
+
+Do not assume DNS or SSL is already configured.
+
+---
+
+# 14. SUPABASE DATABASE AND CMS
+
+The website must have a private administrative CMS.
+
+I should be able to manage the portfolio without editing code every time I want to add or update content.
+
+Create a clean relational database structure.
+
+Suggested tables:
+
+### profiles
+- id
+- full_name
+- headline
+- biography
+- location
+- email
+- phone
+- profile_image
+- cv_file
+- website
+- created_at
+- updated_at
+
+### social_links
+- id
+- platform
+- url
+- display_order
+- is_visible
+
+### projects
+- id
+- title
+- slug
+- short_description
+- full_description
+- category
+- status
+- contribution_type
+- role_description
+- challenge
+- approach
+- solution
+- features
+- outcomes
+- technology_stack
+- live_url
+- github_url
+- cover_image
+- is_featured
+- is_published
+- display_order
+- start_date
+- completion_date
+- created_at
+- updated_at
+
+### project_gallery
+- id
+- project_id
+- image_url
+- caption
+- display_order
+
+### ventures
+- id
+- name
+- slug
+- description
+- industry
+- my_role
+- status
+- website_url
+- logo_url
+- cover_image
+- is_featured
+- is_published
+- display_order
+
+### skills
+- id
+- name
+- category
+- description
+- proficiency_label
+- display_order
+- is_visible
+
+### experiences
+- id
+- organisation
+- role
+- description
+- start_date
+- end_date
+- is_current
+- display_order
+- is_published
+
+### education
+- id
+- institution
+- qualification
+- field_of_study
+- start_date
+- end_date
+- description
+- is_published
+
+### currently_building
+- id
+- title
+- description
+- status
+- related_project_id
+- related_venture_id
+- updated_at
+- is_visible
+
+### testimonials
+- id
+- client_name
+- client_role
+- company
+- testimonial
+- photo
+- is_approved
+- is_visible
+
+### contact_messages
+- id
+- name
+- email
+- subject
+- message
+- created_at
+- status
+
+### site_settings
+- id
+- setting_key
+- setting_value
+- updated_at
+
+Use proper relationships, foreign keys, indexes and constraints.
+
+Use JSONB only where it is genuinely useful, such as flexible arrays of features or technology tags.
+
+Create database migrations and document the schema.
+
+---
+
+# 15. PRIVATE ADMIN DASHBOARD
+
+Create a secure CMS accessible at:
+
+/admin
+
+The public website must not expose administrative functions.
+
+## Authentication
+
+Use Supabase Authentication.
+
+Create a secure administrator login.
+
+Only explicitly authorised administrator accounts should be able to access the dashboard.
+
+Do not allow public self-registration for admin accounts.
+
+Do not hardcode administrator passwords.
+
+Implement appropriate session management.
+
+## Dashboard overview
+
+Display:
+- Total projects.
+- Published projects.
+- Draft projects.
+- Featured projects.
+- Ventures.
+- Unread contact messages.
+- Recently updated content.
+
+These counts must come from real database records.
+
+Do not generate fake dashboard statistics.
+
+## CMS modules
+
+Create management interfaces for:
+
+1. Projects.
+2. Project galleries.
+3. Ventures.
+4. Skills and technologies.
+5. About and biography.
+6. Education.
+7. Work experience.
+8. Currently building.
+9. Testimonials.
+10. Contact enquiries.
+11. Social links.
+12. Site settings.
+
+## Project editor
+
+The project editor must support:
+- Create.
+- Edit.
+- Delete.
+- Save draft.
+- Publish.
+- Unpublish.
+- Feature/unfeature.
+- Image upload.
+- Gallery management.
+- Category selection.
+- Status selection.
+- Contribution type.
+- Technology tags.
+- Live URL.
+- GitHub URL.
+- Display order.
+
+Provide a preview before publishing.
+
+## Content verification
+
+Every initial project record must be treated as draft content unless its accuracy and publication readiness have been verified.
+
+Add a field such as:
+
+verification_status:
+- Needs verification.
+- Verified.
+- Published.
+
+Publishing should require the administrator to confirm the information.
+
+Do not automatically publish the initial catalogue.
+
+## File storage
+
+Use Supabase Storage for:
+- Profile photograph.
+- Project cover images.
+- Project gallery.
+- Venture logos.
+- CV.
+- Other media.
+
+Use public storage only for assets intended to be public.
+
+Use private storage for administrative or confidential content.
+
+Validate file types and file sizes.
+
+---
+
+# 16. SECURITY REQUIREMENTS
+
+Security is essential.
+
+Implement:
+
+- Supabase Row Level Security.
+- Proper administrator authorization.
+- Secure database policies.
+- Secure storage policies.
+- Input validation.
+- Form validation.
+- Protection against unauthorized content changes.
+- Appropriate error handling.
+- Secure environment variables.
+- No exposed service-role keys.
+- No hardcoded credentials.
+
+The Supabase publishable/anon key may be used in the public frontend with properly configured RLS.
+
+The Supabase service-role key must never be placed in frontend code, public environment variables or client-side bundles.
+
+The administrator dashboard must verify authenticated administrator access, not merely hide its route.
+
+Contact form submissions must be validated and protected against spam.
+
+Do not expose private database records through public queries.
+
+---
+
+# 17. SUPABASE AVAILABILITY AND MONITORING
+
+The application should handle temporary Supabase outages gracefully.
+
+Implement:
+- Clear loading states.
+- Error states.
+- Retry options.
+- Graceful handling of missing data.
+- Friendly messages when the database is unavailable.
+
+Do not let an unavailable database crash the entire portfolio.
+
+The public site should continue displaying its essential static presentation where practical, while clearly handling dynamic content that cannot be loaded.
+
+Create an optional external health-check workflow using GitHub Actions.
+
+The workflow may periodically call a harmless Supabase RPC health-check function.
+
+Use:
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+
+Store these as GitHub repository secrets.
+
+Never use the service-role key for the health check.
+
+The health-check function must not expose private data or modify portfolio content.
+
+The workflow should report request failures.
+
+**Important:** This monitoring workflow is a best-effort availability check. It must not be represented as a guaranteed way to prevent Supabase Free Plan inactivity pauses. The website must not depend on this workflow for normal operation.
+
+Document that a paid Supabase plan may be appropriate when continuous database availability becomes business-critical.
+
+---
+
+# 18. CONTACT EXPERIENCE
+
+Create a premium contact page and contact section.
+
+Headline:
+
+"Have an idea worth building?"
+
+Supporting copy:
+
+"Whether you are looking to build a digital product, develop a business platform, explore AI-powered solutions or collaborate on an idea, I would love to hear about it."
+
+Contact options:
+
+- Email: godsfavourinnocent@gmail.com
+- WhatsApp: +2348136803706
+- LinkedIn: https://www.linkedin.com/in/godsfavouri/
+- GitHub: https://github.com/Godsfavour
+
+Include:
+- Contact form.
+- Copy email action.
+- WhatsApp contact action.
+- Social links.
+- Optional project enquiry category.
+
+The form should collect:
+- Name.
+- Email.
+- Subject or enquiry type.
+- Message.
+
+Store submissions in Supabase.
+
+Show a success message only after successful submission.
+
+Do not invent contact information.
+
+---
+
+# 19. RESPONSIVENESS AND ACCESSIBILITY
+
+The website must be fully responsive.
+
+Test layouts across:
+- 360px mobile.
+- 390px mobile.
+- 430px mobile.
+- Tablet.
+- Laptop.
+- Desktop.
+- Large desktop up to 2560px.
+
+Mobile must feel deliberately designed, not like a compressed desktop layout.
+
+Accessibility requirements:
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate colour contrast.
+- Descriptive image alt text.
+- Accessible forms.
+- Accessible navigation.
+- Reduced-motion support.
+- Proper button labels.
+- Touch-friendly controls.
+
+All major interactions must work without a mouse.
+
+---
+
+# 20. PERFORMANCE AND SEO
+
+Performance is important.
+
+Use:
+- WebP or AVIF images where possible.
+- Responsive images.
+- Lazy loading.
+- Code splitting.
+- Efficient React rendering.
+- Optimised assets.
+- Font optimisation.
+- Lightweight animations.
+- Proper caching where supported.
+
+Avoid:
+- Unnecessary heavy libraries.
+- Excessive animation.
+- Large unoptimised background videos.
+- Huge image files.
+- Unnecessary API calls.
+
+SEO requirements:
+- Unique page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Social sharing images.
+- Canonical URLs.
+- Sitemap.
+- Robots.txt.
+- Structured data where appropriate.
+- Descriptive project URLs.
+- Proper heading hierarchy.
+
+Use the primary domain:
+
+https://godsfavour.faiiya.com.ng
+
+Create a measured Lighthouse performance target of 90+ where practical. Do not claim a score unless it has actually been tested.
+
+---
+
+# 21. WEBSITE STRUCTURE AND ROUTES
+
+Create these public routes:
+
+- `/` — Home.
+- `/about` — About me.
+- `/projects` — Project archive.
+- `/projects/:slug` — Individual case study.
+- `/ventures` — Ventures.
+- `/expertise` — Skills and technologies.
+- `/contact` — Contact.
+
+Create private routes:
+
+- `/admin`
+- `/admin/login`
+- `/admin/projects`
+- `/admin/ventures`
+- `/admin/skills`
+- `/admin/profile`
+- `/admin/experience`
+- `/admin/education`
+- `/admin/gallery`
+- `/admin/messages`
+- `/admin/settings`
+
+Protect all admin routes.
+
+Add a proper 404 page with a link back to the homepage.
+
+---
+
+# 22. FOOTER
+
+Create a distinctive footer.
+
+Include:
+
+GODSFAVOUR INNOCENT
+
+Full-Stack Developer | AI Solutions Developer | Technology Entrepreneur
+
+"Building ideas into digital experiences."
+
+Include:
+- Navigation links.
+- GitHub.
+- LinkedIn.
+- Email.
+- WhatsApp.
+- Copyright year generated dynamically.
+
+Do not display empty or invented social links.
+
+---
+
+# 23. DESIGN QUALITY RULES
+
+The following rules are mandatory:
+
+1. The website must feel premium, original and professionally art-directed.
+2. Avoid generic template layouts.
+3. Avoid excessive rounded cards everywhere.
+4. Avoid excessive gold text.
+5. Avoid neon effects.
+6. Avoid unnecessary particles.
+7. Avoid excessive parallax.
+8. Avoid long preloader animations.
+9. Avoid scroll hijacking.
+10. Do not autoplay audio.
+11. Do not sacrifice readability for visual effects.
+12. Do not make the site slow just to make it look impressive.
+13. Do not invent project information.
+14. Do not use unrelated stock photographs to represent me.
+15. Do not invent achievements, testimonials or business metrics.
+
+The work must remain the centre of attention.
+
+---
+
+# 24. DEVELOPMENT PROCESS
+
+Build the website in logical phases.
+
+Do not generate a single unstructured code file.
+
+## Phase 1: Project foundation
+
+- Set up React.
+- Set up TypeScript.
+- Set up Vite.
+- Configure Tailwind CSS.
+- Set up routing.
+- Establish reusable design tokens.
+- Establish component structure.
+- Configure Supabase client.
+- Create environment variable examples.
+- Create a clear project folder structure.
+
+## Phase 2: Visual design and public pages
+
+Build:
+- Navigation.
+- Hero.
+- Introduction.
+- Featured projects.
+- Project archive.
+- Ventures.
+- Expertise.
+- About.
+- Currently building.
+- Contact.
+- Footer.
+- Responsive layouts.
+- Animation system.
+
+Use realistic sample content from the project inventory, but keep unverified records unpublished.
+
+## Phase 3: Database and backend
+
+- Create Supabase schema.
+- Create migrations.
+- Configure RLS.
+- Configure storage buckets.
+- Configure authentication.
+- Create admin authorization.
+- Connect frontend queries.
+
+## Phase 4: CMS
+
+Build the complete administrator dashboard.
+
+Ensure that editing a project in the dashboard updates the public website without requiring a code change.
+
+Implement image upload and gallery management.
+
+## Phase 5: Content population
+
+Create the initial project and venture records.
+
+Keep them as drafts until verified.
+
+Create the profile fields and leave the biography and photograph editable.
+
+## Phase 6: Testing and deployment
+
+Test:
+- Public navigation.
+- Project filtering.
+- Project detail pages.
+- Admin login.
+- Admin permissions.
+- Project creation.
+- Project editing.
+- Project publishing.
+- Image upload.
+- Contact submissions.
+- Mobile responsiveness.
+- Error handling.
+- Supabase outages.
+- cPanel deployment.
+
+Generate:
+- Production build.
+- `.htaccess`.
+- `.env.example`.
+- Database migrations.
+- Deployment instructions.
+- README.
+- Optional GitHub Actions cPanel deployment workflow.
+- Optional Supabase health-check workflow.
+
+---
+
+# 25. REQUIRED PROJECT STRUCTURE
+
+Organise the code clearly.
+
+A suggested structure:
+
+```text
+portfolio/
+├── public/
+│   ├── favicon/
+│   ├── images/
+│   ├── robots.txt
+│   └── .htaccess
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── navigation/
+│   │   ├── layout/
+│   │   ├── home/
+│   │   ├── projects/
+│   │   ├── ventures/
+│   │   ├── expertise/
+│   │   ├── contact/
+│   │   └── ui/
+│   ├── pages/
+│   │   ├── public/
+│   │   └── admin/
+│   ├── hooks/
+│   ├── lib/
+│   │   ├── supabase.ts
+│   │   └── utils.ts
+│   ├── services/
+│   ├── types/
+│   ├── styles/
+│   ├── App.tsx
+│   └── main.tsx
+├── supabase/
+│   └── migrations/
+├── .github/
+│   └── workflows/
+├── .env.example
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── README.md
+└── index.html
+```
+
+You may improve this structure where necessary, but keep it organised and maintainable.
+
+---
+
+# 26. ENVIRONMENT VARIABLES
+
+Use environment variables.
+
+Provide an `.env.example` file containing:
+
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+
+Use the appropriate current Supabase publishable key configuration.
+
+Do not put:
+- Supabase service-role keys.
+- Database passwords.
+- Private API keys.
+- cPanel passwords.
+- GitHub access tokens.
+
+inside frontend code.
+
+---
+
+# 27. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete merely because the homepage looks good.
+
+It is complete when:
+
+1. The public website is visually polished.
+2. All public pages work.
+3. The project archive is functional.
+4. Project detail pages work.
+5. The venture section works.
+6. The expertise section works.
+7. The contact form submits successfully.
+8. Supabase is correctly connected.
+9. Admin authentication works.
+10. Admin routes are protected.
+11. RLS policies are implemented.
+12. The CMS can create and edit projects.
+13. The CMS can publish and unpublish projects.
+14. Image uploads work.
+15. The website is responsive.
+16. Accessibility considerations are implemented.
+17. The website builds successfully.
+18. The static production build can be hosted on shared cPanel.
+19. Deployment instructions are documented.
+20. No fabricated project details are displayed.
+
+---
+
+# 28. HOW TO WORK WITH ME
+
+I will use Google AI Studio to generate and develop this project.
+
+I want practical implementation, not endless architectural discussion.
+
+Follow these working principles:
+
+- Make sensible technical decisions.
+- Do not overcomplicate the architecture.
+- Keep the code modular.
+- Explain important implementation decisions briefly.
+- Build working features, not visual placeholders pretending to be functional.
+- Do not silently skip difficult requirements.
+- Do not invent credentials or external integrations.
+- If a feature requires configuration from me, identify exactly what I need to provide.
+- Do not repeatedly ask questions whose answers are already contained in this prompt.
+- Do not replace the agreed hosting architecture without explaining why.
+- Preserve existing working code when making updates.
+- Fix build errors before declaring a phase complete.
+
+When a feature is not yet connected to Supabase, clearly identify it as a temporary placeholder rather than presenting it as complete.
+
+Do not stop after generating the homepage.
+
+Continue through the project phases and build the complete application.
+
+---
+
+# 29. FIRST TASK
+
+Before writing the implementation, provide a concise technical plan that confirms:
+
+1. The proposed application architecture.
+2. The main page structure.
+3. The database design.
+4. The CMS structure.
+5. The animation and interaction approach.
+6. The cPanel deployment strategy.
+
+Then begin implementing Phase 1 and Phase 2.
+
+Prioritise the visual experience and overall design quality, but ensure that the architecture supports the complete product.
+
+The final result should be a portfolio that feels like a memorable digital experience and accurately communicates the work, ideas, capabilities and entrepreneurial journey of Godsfavour Innocent.
+
+**The objective is not simply to show people what I have built. It is to make them experience how I think, what I create and what I am capable of building next.**

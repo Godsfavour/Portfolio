@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deep: #040F1C;
+  --color-navy-surface: #071A2F;
+  --color-navy-primary: #07294D;
+  --color-navy-secondary: #0F3B6B;
+  --color-gold: #FFA619;
+  --color-gold-soft: #FFC766;
+  --color-ink-muted: #A9B8CC;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #040F1C;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #040F1C;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #FFA619;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle editorial film grain overlay (pure SVG data URI, zero external requests) */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Fluid editorial scale helpers */
+.text-display-hero {
+  font-size: clamp(2.85rem, 6.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.text-display-section {
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.text-editorial-lead {
+  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  line-height: 1.38;
+}
+
+/* Horizontal showcase scrollbar styling */
+.showcase-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 166, 25, 0.35) rgba(255, 255, 255, 0.04);
+}
+.showcase-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.showcase-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+.showcase-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 166, 25, 0.4);
+  border-radius: 9999px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
