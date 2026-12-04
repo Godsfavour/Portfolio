@@ -1,44 +1,89 @@
-# Optional GitHub Actions workflow to build the static React/Vite portfolio
-# and deploy dist/ to shared cPanel hosting via FTPS.
-# Configure all credentials as GitHub Repository Secrets — never commit passwords.
+# Automatically installs dependencies, builds the static Vite app into dist/,
+# and deploys the latest commit to shared cPanel hosting via FTPS.
+#
+# Add your credentials in GitHub under:
+#   Settings -> Secrets and variables -> Actions (Repository secrets)
+#   OR Settings -> Environments -> production (Environment secrets)
+# Never hardcode FTP passwords or Supabase keys in this file.
 
 name: Deploy Portfolio to cPanel
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel-production-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
+    name: Build & Deploy to cPanel
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://godsfavour.faiiya.com.ng
+
     steps:
-      - name: Checkout repository
+      - name: Validate required deployment secrets
+        env:
+          CPANEL_FTP_SERVER: ${{ secrets.CPANEL_FTP_SERVER }}
+          CPANEL_FTP_USERNAME: ${{ secrets.CPANEL_FTP_USERNAME }}
+          CPANEL_FTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          missing=0
+          for var in CPANEL_FTP_SERVER CPANEL_FTP_USERNAME CPANEL_FTP_PASSWORD VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required GitHub secret: $var"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Add the missing secrets under GitHub Settings -> Secrets and variables -> Actions (or the 'production' environment)."
+            exit 1
+          fi
+
+      - name: Checkout latest commit
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
+
+      - name: Type-check project
+        run: npm run lint
 
       - name: Build static production bundle
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_SITE_URL: https://godsfavour.faiiya.com.ng
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://godsfavour.faiiya.com.ng' }}
         run: npm run build
 
-      - name: Upload dist/ to cPanel document root
+      - name: Verify static build output
+        run: |
+          test -f dist/index.html || (echo "::error::dist/index.html was not generated" && exit 1)
+          test -f dist/.htaccess || (echo "::error::dist/.htaccess is missing" && exit 1)
+          ls -la dist
+
+      - name: Deploy dist/ to cPanel via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.CPANEL_FTP_SERVER }}
           username: ${{ secrets.CPANEL_FTP_USERNAME }}
           password: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          port: ${{ secrets.CPANEL_FTP_PORT || '21' }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ secrets.CPANEL_SERVER_DIR }}
+          server-dir: ${{ secrets.CPANEL_SERVER_DIR || '/' }}
