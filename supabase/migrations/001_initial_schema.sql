@@ -28,6 +28,7 @@ as $$
   );
 $$;
 
+drop policy if exists "Admins can view own admin record" on public.admin_users;
 create policy "Admins can view own admin record"
   on public.admin_users
   for select
@@ -65,15 +66,18 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
   before update on public.profiles
   for each row execute function public.set_updated_at();
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Public can read profile" on public.profiles;
 create policy "Public can read profile"
   on public.profiles for select to anon, authenticated using (true);
 
+drop policy if exists "Admins can manage profile" on public.profiles;
 create policy "Admins can manage profile"
   on public.profiles for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -91,10 +95,12 @@ create table if not exists public.social_links (
 
 alter table public.social_links enable row level security;
 
+drop policy if exists "Public can read visible social links" on public.social_links;
 create policy "Public can read visible social links"
   on public.social_links for select to anon, authenticated
   using (is_visible = true or public.is_admin());
 
+drop policy if exists "Admins can manage social links" on public.social_links;
 create policy "Admins can manage social links"
   on public.social_links for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -126,10 +132,12 @@ create index if not exists idx_ventures_published_order on public.ventures (is_p
 
 alter table public.ventures enable row level security;
 
+drop policy if exists "Public can read published ventures" on public.ventures;
 create policy "Public can read published ventures"
   on public.ventures for select to anon, authenticated
   using (is_published = true or public.is_admin());
 
+drop policy if exists "Admins can manage ventures" on public.ventures;
 create policy "Admins can manage ventures"
   on public.ventures for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -174,16 +182,19 @@ create index if not exists idx_projects_published_order on public.projects (is_p
 create index if not exists idx_projects_category on public.projects (category);
 create index if not exists idx_projects_featured on public.projects (is_featured) where is_published = true;
 
+drop trigger if exists trg_projects_updated_at on public.projects;
 create trigger trg_projects_updated_at
   before update on public.projects
   for each row execute function public.set_updated_at();
 
 alter table public.projects enable row level security;
 
+drop policy if exists "Public can read published projects" on public.projects;
 create policy "Public can read published projects"
   on public.projects for select to anon, authenticated
   using (is_published = true or public.is_admin());
 
+drop policy if exists "Admins can manage projects" on public.projects;
 create policy "Admins can manage projects"
   on public.projects for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -203,6 +214,7 @@ create index if not exists idx_project_gallery_project on public.project_gallery
 
 alter table public.project_gallery enable row level security;
 
+drop policy if exists "Public can read gallery of published projects" on public.project_gallery;
 create policy "Public can read gallery of published projects"
   on public.project_gallery for select to anon, authenticated
   using (
@@ -213,6 +225,7 @@ create policy "Public can read gallery of published projects"
     )
   );
 
+drop policy if exists "Admins can manage project gallery" on public.project_gallery;
 create policy "Admins can manage project gallery"
   on public.project_gallery for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -233,10 +246,12 @@ create table if not exists public.skills (
 
 alter table public.skills enable row level security;
 
+drop policy if exists "Public can read visible skills" on public.skills;
 create policy "Public can read visible skills"
   on public.skills for select to anon, authenticated
   using (is_visible = true or public.is_admin());
 
+drop policy if exists "Admins can manage skills" on public.skills;
 create policy "Admins can manage skills"
   on public.skills for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -258,10 +273,12 @@ create table if not exists public.experiences (
 
 alter table public.experiences enable row level security;
 
+drop policy if exists "Public can read published experiences" on public.experiences;
 create policy "Public can read published experiences"
   on public.experiences for select to anon, authenticated
   using (is_published = true or public.is_admin());
 
+drop policy if exists "Admins can manage experiences" on public.experiences;
 create policy "Admins can manage experiences"
   on public.experiences for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -282,10 +299,12 @@ create table if not exists public.education (
 
 alter table public.education enable row level security;
 
+drop policy if exists "Public can read published education" on public.education;
 create policy "Public can read published education"
   on public.education for select to anon, authenticated
   using (is_published = true or public.is_admin());
 
+drop policy if exists "Admins can manage education" on public.education;
 create policy "Admins can manage education"
   on public.education for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -305,16 +324,19 @@ create table if not exists public.currently_building (
   is_visible boolean not null default true
 );
 
+drop trigger if exists trg_currently_building_updated_at on public.currently_building;
 create trigger trg_currently_building_updated_at
   before update on public.currently_building
   for each row execute function public.set_updated_at();
 
 alter table public.currently_building enable row level security;
 
+drop policy if exists "Public can read visible active builds" on public.currently_building;
 create policy "Public can read visible active builds"
   on public.currently_building for select to anon, authenticated
   using (is_visible = true or public.is_admin());
 
+drop policy if exists "Admins can manage currently building" on public.currently_building;
 create policy "Admins can manage currently building"
   on public.currently_building for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -335,10 +357,12 @@ create table if not exists public.testimonials (
 
 alter table public.testimonials enable row level security;
 
+drop policy if exists "Public can read approved visible testimonials" on public.testimonials;
 create policy "Public can read approved visible testimonials"
   on public.testimonials for select to anon, authenticated
   using ((is_approved = true and is_visible = true) or public.is_admin());
 
+drop policy if exists "Admins can manage testimonials" on public.testimonials;
 create policy "Admins can manage testimonials"
   on public.testimonials for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -362,18 +386,22 @@ create index if not exists idx_contact_messages_status_date
 
 alter table public.contact_messages enable row level security;
 
+drop policy if exists "Public can submit validated contact enquiries" on public.contact_messages;
 create policy "Public can submit validated contact enquiries"
   on public.contact_messages for insert to anon, authenticated
   with check (status = 'unread');
 
+drop policy if exists "Only admins can read contact enquiries" on public.contact_messages;
 create policy "Only admins can read contact enquiries"
   on public.contact_messages for select to authenticated
   using (public.is_admin());
 
+drop policy if exists "Only admins can update or delete contact enquiries" on public.contact_messages;
 create policy "Only admins can update or delete contact enquiries"
   on public.contact_messages for update to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "Only admins can delete contact enquiries" on public.contact_messages;
 create policy "Only admins can delete contact enquiries"
   on public.contact_messages for delete to authenticated
   using (public.is_admin());
@@ -388,15 +416,18 @@ create table if not exists public.site_settings (
   updated_at timestamptz not null default now()
 );
 
+drop trigger if exists trg_site_settings_updated_at on public.site_settings;
 create trigger trg_site_settings_updated_at
   before update on public.site_settings
   for each row execute function public.set_updated_at();
 
 alter table public.site_settings enable row level security;
 
+drop policy if exists "Public can read site settings" on public.site_settings;
 create policy "Public can read site settings"
   on public.site_settings for select to anon, authenticated using (true);
 
+drop policy if exists "Admins can manage site settings" on public.site_settings;
 create policy "Admins can manage site settings"
   on public.site_settings for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
@@ -439,16 +470,67 @@ values
   )
 on conflict (id) do nothing;
 
+drop policy if exists "Public can view public portfolio assets" on storage.objects;
 create policy "Public can view public portfolio assets"
   on storage.objects for select to public
   using (bucket_id = 'portfolio-public');
 
+drop policy if exists "Admins can manage public portfolio assets" on storage.objects;
 create policy "Admins can manage public portfolio assets"
   on storage.objects for all to authenticated
   using (bucket_id = 'portfolio-public' and public.is_admin())
   with check (bucket_id = 'portfolio-public' and public.is_admin());
 
+drop policy if exists "Admins can manage private portfolio assets" on storage.objects;
 create policy "Admins can manage private portfolio assets"
   on storage.objects for all to authenticated
   using (bucket_id = 'portfolio-private' and public.is_admin())
   with check (bucket_id = 'portfolio-private' and public.is_admin());
+
+-- -----------------------------------------------------------------------------
+-- 16. Explicit Least-Privilege Table & Function Grants (Required alongside RLS)
+-- -----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+-- Public read-only tables for anon; full DML for authenticated (strictly gated by RLS is_admin())
+grant select on table
+  public.profiles,
+  public.social_links,
+  public.ventures,
+  public.projects,
+  public.project_gallery,
+  public.skills,
+  public.experiences,
+  public.education,
+  public.currently_building,
+  public.testimonials,
+  public.site_settings
+to anon;
+
+grant select, insert, update, delete on table
+  public.profiles,
+  public.social_links,
+  public.ventures,
+  public.projects,
+  public.project_gallery,
+  public.skills,
+  public.experiences,
+  public.education,
+  public.currently_building,
+  public.testimonials,
+  public.site_settings
+to authenticated;
+
+-- Contact messages: anon can INSERT only (never read/update/delete); admins manage via RLS
+grant insert on table public.contact_messages to anon;
+grant select, insert, update, delete on table public.contact_messages to authenticated;
+
+-- Admin membership table: authenticated can SELECT own row only (RLS enforced); anon has no access
+revoke all on table public.admin_users from anon;
+grant select on table public.admin_users to authenticated;
+
+grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.health_check() to anon, authenticated;
+
+-- Refresh Supabase PostgREST API schema cache immediately
+notify pgrst, 'reload schema';

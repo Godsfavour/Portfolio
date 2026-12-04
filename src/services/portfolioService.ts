@@ -122,13 +122,16 @@ export async function fetchPortfolioData(isAdmin: boolean): Promise<{
 
     return { data: merged, source: 'supabase' };
   } catch (err) {
+    const raw = err instanceof Error ? err.message : '';
+    const isMissingTable =
+      raw.includes('schema cache') || raw.includes('does not exist') || raw.includes('PGRST205');
     return {
       data: INITIAL_PORTFOLIO_DATA,
       source: 'fallback-outage',
-      error:
-        err instanceof Error
-          ? err.message
-          : 'Database is temporarily unreachable. Displaying essential static portfolio information.',
+      error: isMissingTable
+        ? 'Supabase is connected, but the portfolio tables were not found yet. Run supabase/migrations/001_initial_schema.sql and 002_seed_initial_catalogue.sql in your Supabase SQL Editor, then click Retry.'
+        : raw ||
+          'Database is temporarily unreachable. Displaying essential static portfolio information.',
     };
   }
 }
@@ -141,25 +144,21 @@ export async function submitContactEnquiry(payload: {
   message: string;
 }): Promise<{ id: string; storedIn: 'supabase' | 'local-preview' }> {
   if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from('contact_messages')
-      .insert([
-        {
-          name: payload.name.trim(),
-          email: payload.email.trim(),
-          subject: payload.subject.trim(),
-          enquiry_category: payload.enquiry_category.trim(),
-          message: payload.message.trim(),
-          status: 'unread',
-        },
-      ])
-      .select('id')
-      .single();
+    const { error } = await supabase.from('contact_messages').insert([
+      {
+        name: payload.name.trim(),
+        email: payload.email.trim(),
+        subject: payload.subject.trim(),
+        enquiry_category: payload.enquiry_category.trim(),
+        message: payload.message.trim(),
+        status: 'unread',
+      },
+    ]);
 
     if (error) {
       throw new Error(error.message);
     }
-    return { id: String(data.id), storedIn: 'supabase' };
+    return { id: `submitted-${Date.now()}`, storedIn: 'supabase' };
   }
 
   const current = readLocalState();
