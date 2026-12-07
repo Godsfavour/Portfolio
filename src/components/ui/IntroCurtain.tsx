@@ -36,7 +36,7 @@ export function IntroCurtain() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] } }}
           aria-hidden="true"
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040F1C]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-canvas"
         >
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -44,10 +44,10 @@ export function IntroCurtain() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-5"
           >
-            <div className="font-editorial text-4xl font-medium tracking-[0.14em] text-white">
+            <div className="font-editorial text-4xl font-medium tracking-[0.14em] text-ink">
               G<span className="text-[#FFA619]">I</span>
             </div>
-            <div className="h-[1px] w-32 overflow-hidden bg-white/10">
+            <div className="h-[1px] w-32 overflow-hidden bg-line">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}

@@ -82,10 +82,10 @@ export function AdminVenturesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="font-mono text-xs text-[#FFC766]">Entrepreneurship</p>
-          <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
+          <p className="font-mono text-xs text-accent">Entrepreneurship</p>
+          <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
             Ventures ({data.ventures.length})
           </h1>
         </div>
@@ -102,17 +102,17 @@ export function AdminVenturesPage() {
       {editing ? (
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="space-y-5 border border-[#FFA619]/35 bg-[#061425] p-6 sm:p-8"
+          className="space-y-5 border border-[#FFA619]/45 bg-surface p-6 sm:p-8"
         >
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <h2 className="font-editorial text-2xl font-semibold text-white">
+          <div className="flex items-center justify-between border-b border-line pb-4">
+            <h2 className="font-editorial text-2xl font-semibold text-ink">
               {editing.name || 'New Venture'}
             </h2>
             <button
               type="button"
               onClick={() => setEditing(null)}
               aria-label="Close venture editor"
-              className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[#A9B8CC] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center border border-line-strong text-muted hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -120,7 +120,7 @@ export function AdminVenturesPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Venture Name *</label>
+              <label className="block text-xs text-muted">Venture Name *</label>
               <input
                 type="text"
                 required
@@ -132,96 +132,96 @@ export function AdminVenturesPage() {
                     slug: editing.slug || slugify(e.target.value),
                   })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Industry</label>
+              <label className="block text-xs text-muted">Industry</label>
               <input
                 type="text"
                 value={editing.industry}
                 onChange={(e) => setEditing({ ...editing, industry: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">My Role</label>
+              <label className="block text-xs text-muted">My Role</label>
               <input
                 type="text"
                 value={editing.my_role}
                 onChange={(e) => setEditing({ ...editing, my_role: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Current Status</label>
+              <label className="block text-xs text-muted">Current Status</label>
               <input
                 type="text"
                 value={editing.status}
                 onChange={(e) => setEditing({ ...editing, status: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Verified Website URL</label>
+              <label className="block text-xs text-muted">Verified Website URL</label>
               <input
                 type="url"
                 value={editing.website_url || ''}
                 onChange={(e) => setEditing({ ...editing, website_url: e.target.value || null })}
                 placeholder="https://..."
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">
+              <label className="block text-xs text-muted">
                 Verified Founding Date (Optional, YYYY-MM-DD)
               </label>
               <input
                 type="date"
                 value={editing.founded_date || ''}
                 onChange={(e) => setEditing({ ...editing, founded_date: e.target.value || null })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Description</label>
+            <label className="block text-xs text-muted">Description</label>
             <textarea
               rows={3}
               value={editing.description}
               onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">
+              <label className="block text-xs text-muted">
                 Key Product Direction (one per line)
               </label>
               <textarea
                 rows={4}
                 value={directionText}
                 onChange={(e) => setDirectionText(e.target.value)}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
               />
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-xs text-[#A9B8CC]">Display Order</label>
+                <label className="block text-xs text-muted">Display Order</label>
                 <input
                   type="number"
                   value={editing.display_order}
                   onChange={(e) =>
                     setEditing({ ...editing, display_order: Number(e.target.value) || 0 })
                   }
-                  className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2 font-mono text-xs text-white"
+                  className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2 font-mono text-xs text-ink"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#A9B8CC]">Venture Logo</label>
-                <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-white/25 bg-[#040F1C] px-3 py-2.5 text-xs text-[#FFC766] hover:border-[#FFA619]">
+                <label className="block text-xs text-muted">Venture Logo</label>
+                <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-line-strong bg-canvas px-3 py-2.5 text-xs text-accent hover:border-[#FFA619]">
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{uploading ? 'Uploading...' : 'Upload Logo Image'}</span>
                   <input
@@ -235,7 +235,7 @@ export function AdminVenturesPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-6 border-t border-white/10 pt-4 text-xs text-white">
+          <div className="flex flex-wrap gap-6 border-t border-line pt-4 text-xs text-ink">
             <label className="inline-flex items-center gap-2">
               <input
                 type="checkbox"
@@ -256,7 +256,7 @@ export function AdminVenturesPage() {
             </label>
           </div>
 
-          {message ? <p className="text-xs text-[#FFC766]">{message}</p> : null}
+          {message ? <p className="text-xs text-accent">{message}</p> : null}
 
           <div className="flex items-center justify-between">
             <button
@@ -271,7 +271,7 @@ export function AdminVenturesPage() {
                 await deleteVenture(editing.id);
                 setEditing(null);
               }}
-              className="inline-flex items-center gap-1.5 text-xs text-red-300 hover:text-red-200"
+              className="inline-flex items-center gap-1.5 text-xs text-red-600 hover:text-red-500 dark:text-red-300 dark:hover:text-red-200"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Delete</span>
@@ -280,22 +280,22 @@ export function AdminVenturesPage() {
         </form>
       ) : null}
 
-      <div className="divide-y divide-white/10 border border-white/10 bg-[#061425]">
+      <div className="divide-y divide-line border border-line bg-surface">
         {data.ventures.map((v) => (
           <div
             key={v.id}
-            className="flex flex-wrap items-center justify-between gap-4 p-5 hover:bg-white/[0.02]"
+            className="flex flex-wrap items-center justify-between gap-4 p-5 hover:bg-surface-alt/70"
           >
             <div>
-              <p className="font-editorial text-xl font-semibold text-white">{v.name}</p>
-              <p className="mt-1 text-xs text-[#A9B8CC]">
+              <p className="font-editorial text-xl font-semibold text-ink">{v.name}</p>
+              <p className="mt-1 text-xs text-muted">
                 {v.industry} · {v.my_role} · {v.is_published ? 'Published' : 'Draft'}
               </p>
             </div>
             <button
               type="button"
               onClick={() => openEditor(v)}
-              className="border border-white/15 px-3.5 py-1.5 text-xs text-white hover:border-[#FFA619] hover:text-[#FFC766]"
+              className="border border-line-strong px-3.5 py-1.5 text-xs text-ink hover:border-[#FFA619] hover:text-accent"
             >
               Edit
             </button>

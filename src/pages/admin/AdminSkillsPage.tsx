@@ -1,6 +1,7 @@
-import { Plus, Trash2 } from 'lucide-react';
-import React, { useState } from 'react';
+import { DatabaseBackup, Plus, Trash2 } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { INITIAL_PORTFOLIO_DATA } from '../../data/initialPortfolioData';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { generateLocalId } from '../../lib/utils';
 import type { Skill, SkillCategory } from '../../types/portfolio';
@@ -23,12 +24,38 @@ export function AdminSkillsPage() {
   const [description, setDescription] = useState('');
   const [proficiencyLabel, setProficiencyLabel] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useDocumentMeta({
     title: 'Skills & Technologies CMS — Godsfavour Innocent',
     description: 'Manage skills, categories, confirmed labels, and visibility.',
     path: '/admin/skills',
   });
+
+  const missingDefaultSkills = useMemo(() => {
+    const existingIds = new Set(data.skills.map((s) => s.id));
+    const existingNames = new Set(data.skills.map((s) => s.name.toLowerCase()));
+    return INITIAL_PORTFOLIO_DATA.skills.filter(
+      (seed) => !existingIds.has(seed.id) && !existingNames.has(seed.name.toLowerCase())
+    );
+  }, [data.skills]);
+
+  const handleImportDefaults = async () => {
+    if (missingDefaultSkills.length === 0) return;
+    setImporting(true);
+    setNotice(null);
+    try {
+      for (const skill of missingDefaultSkills) {
+        await upsertSkill(skill);
+      }
+      setNotice(`Imported ${missingDefaultSkills.length} skills into your database.`);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Unable to import default skills.');
+    } finally {
+      setImporting(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,37 +88,61 @@ export function AdminSkillsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-white/10 pb-6">
-        <p className="font-mono text-xs text-[#FFC766]">Technology Ecosystem</p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
-          Skills &amp; Technologies ({data.skills.length})
-        </h1>
-        <p className="mt-1 text-xs text-[#A9B8CC]">
-          Toggle visibility, refine descriptions, or optionally add confirmed proficiency labels.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <div>
+          <p className="font-mono text-xs text-accent">Technology Ecosystem</p>
+          <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
+            Skills &amp; Technologies ({data.skills.length})
+          </h1>
+          <p className="mt-1 text-xs text-muted">
+            Toggle visibility, refine descriptions, or optionally add confirmed proficiency labels.
+          </p>
+        </div>
+
+        {missingDefaultSkills.length > 0 ? (
+          <button
+            type="button"
+            disabled={importing}
+            onClick={() => void handleImportDefaults()}
+            className="inline-flex items-center gap-2 border border-[#FFA619]/60 bg-surface px-4 py-2.5 text-xs font-semibold text-accent hover:bg-[#FFA619] hover:text-[#040F1C] disabled:opacity-60"
+          >
+            <DatabaseBackup className="h-4 w-4" aria-hidden="true" />
+            <span>
+              {importing
+                ? 'Importing Skills...'
+                : `Import Missing Skills (${missingDefaultSkills.length})`}
+            </span>
+          </button>
+        ) : null}
       </div>
+
+      {notice ? (
+        <div className="border border-[#FFA619]/40 bg-surface-alt px-4 py-3 text-xs text-accent">
+          {notice}
+        </div>
+      ) : null}
 
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="grid gap-4 border border-white/12 bg-[#061425] p-6 sm:grid-cols-2"
+        className="grid gap-4 border border-line bg-surface p-6 sm:grid-cols-2"
       >
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Technology / Skill Name *</label>
+          <label className="block text-xs text-muted">Technology / Skill Name *</label>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., React, PostgreSQL, n8n"
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Category</label>
+          <label className="block text-xs text-muted">Category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as SkillCategory)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -101,7 +152,7 @@ export function AdminSkillsPage() {
           </select>
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">
+          <label className="block text-xs text-muted">
             Optional Proficiency Label (leave blank if unconfirmed)
           </label>
           <input
@@ -109,17 +160,17 @@ export function AdminSkillsPage() {
             value={proficiencyLabel}
             onChange={(e) => setProficiencyLabel(e.target.value)}
             placeholder="e.g., Core Stack, Production Use"
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Short Description</label>
+          <label className="block text-xs text-muted">Short Description</label>
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="How you apply this capability"
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
           />
         </div>
         <div className="flex items-center gap-3 sm:col-span-2">
@@ -139,7 +190,7 @@ export function AdminSkillsPage() {
                 setDescription('');
                 setProficiencyLabel('');
               }}
-              className="text-xs text-[#A9B8CC] hover:text-white"
+              className="text-xs text-muted hover:text-ink"
             >
               Cancel Edit
             </button>
@@ -147,22 +198,22 @@ export function AdminSkillsPage() {
         </div>
       </form>
 
-      <div className="divide-y divide-white/8 border border-white/10 bg-[#061425]">
+      <div className="divide-y divide-line border border-line bg-surface">
         {data.skills.map((skill) => (
           <div
             key={skill.id}
             className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 text-sm"
           >
             <div>
-              <p className="font-medium text-white">
+              <p className="font-medium text-ink">
                 {skill.name}{' '}
                 {skill.proficiency_label ? (
-                  <span className="ml-2 font-mono text-xs text-[#FFC766]">
+                  <span className="ml-2 font-mono text-xs text-accent">
                     · {skill.proficiency_label}
                   </span>
                 ) : null}
               </p>
-              <p className="text-xs text-[#A9B8CC]">
+              <p className="text-xs text-muted">
                 {skill.category}
                 {skill.description ? ` · ${skill.description}` : ''}
               </p>
@@ -171,14 +222,14 @@ export function AdminSkillsPage() {
               <button
                 type="button"
                 onClick={() => void upsertSkill({ ...skill, is_visible: !skill.is_visible })}
-                className="border border-white/15 px-3 py-1 text-[#A9B8CC] hover:border-[#FFA619] hover:text-white"
+                className="border border-line-strong px-3 py-1 text-muted hover:border-[#FFA619] hover:text-ink"
               >
                 {skill.is_visible ? 'Visible' : 'Hidden'}
               </button>
               <button
                 type="button"
                 onClick={() => startEdit(skill)}
-                className="text-white hover:text-[#FFC766]"
+                className="text-ink hover:text-accent"
               >
                 Edit
               </button>
@@ -186,7 +237,7 @@ export function AdminSkillsPage() {
                 type="button"
                 onClick={() => void deleteSkill(skill.id)}
                 aria-label={`Delete ${skill.name}`}
-                className="text-red-300 hover:text-red-200"
+                className="text-red-600 hover:text-red-500 dark:text-red-300 dark:hover:text-red-200"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

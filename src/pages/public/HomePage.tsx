@@ -67,7 +67,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="text-xs font-medium tracking-[0.14em] text-[#FFC766] sm:text-sm"
+                className="text-xs font-medium tracking-[0.14em] text-accent sm:text-sm"
               >
                 Full-Stack Developer · AI Solutions Developer · Technology Entrepreneur
               </motion.p>
@@ -76,7 +76,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="text-display-hero mt-6 font-editorial font-semibold tracking-tight text-white"
+                className="text-display-hero mt-6 font-editorial font-semibold tracking-tight text-ink"
               >
                 {profile.full_name}
               </motion.h1>
@@ -85,7 +85,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-8 max-w-2xl font-editorial text-2xl leading-snug text-white/95 sm:text-3xl lg:text-[2.05rem]"
+                className="mt-8 max-w-2xl font-editorial text-2xl leading-snug text-ink-soft sm:text-3xl lg:text-[2.05rem]"
               >
                 {profile.positioning_statement}
               </motion.p>
@@ -94,7 +94,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-5 max-w-xl text-sm leading-relaxed text-[#A9B8CC] sm:text-base"
+                className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base"
               >
                 {heroSupporting}
               </motion.p>
@@ -117,7 +117,7 @@ export function HomePage() {
                 <MagneticButton
                   to="/contact"
                   cursorLabel="OPEN"
-                  className="border border-white/20 px-7 py-3.5 text-sm font-medium text-white hover:border-[#FFA619]/70 hover:text-[#FFC766]"
+                  className="border border-line-strong px-7 py-3.5 text-sm font-medium text-ink hover:border-[#FFA619]/70 hover:text-accent"
                 >
                   <span>Let&apos;s Connect</span>
                 </MagneticButton>
@@ -128,12 +128,12 @@ export function HomePage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.48 }}
-              className="mt-14 hidden items-center justify-between border-t border-white/10 pt-6 text-xs text-[#A9B8CC] lg:flex"
+              className="mt-14 hidden items-center justify-between border-t border-line pt-6 text-xs text-muted lg:flex"
             >
               <span>Based in {profile.location} · Working across Web, AI &amp; Ventures</span>
               <a
                 href="#philosophy"
-                className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-[#FFC766]"
+                className="inline-flex items-center gap-2 text-ink-soft transition-colors hover:text-accent"
               >
                 <span>Scroll to explore</span>
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,14 +161,14 @@ export function HomePage() {
       {/* 2. EDITORIAL INTRODUCTION & PHILOSOPHY */}
       <section
         id="philosophy"
-        className="border-t border-white/10 bg-[#061425] py-24 lg:py-36"
+        className="border-t border-line bg-surface py-24 lg:py-36"
       >
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <Reveal>
-                <p className="font-mono text-xs tabular-nums text-[#FFC766]">01 · Philosophy</p>
-                <h2 className="mt-3 font-editorial text-2xl font-medium text-white">
+                <p className="font-mono text-xs tabular-nums text-accent">01 · Philosophy</p>
+                <h2 className="mt-3 font-editorial text-2xl font-medium text-ink">
                   Beyond writing code
                 </h2>
               </Reveal>
@@ -176,34 +176,34 @@ export function HomePage() {
 
             <div className="lg:col-span-9">
               <Reveal delay={0.08}>
-                <p className="text-editorial-lead font-editorial font-normal text-white/95">
+                <p className="text-editorial-lead font-editorial font-normal text-ink-soft">
                   {profile.philosophy_statement}
                 </p>
               </Reveal>
 
               <Reveal delay={0.16}>
-                <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-3">
+                <div className="mt-12 grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
                   <div>
-                    <h3 className="font-sans text-sm font-semibold text-white">
+                    <h3 className="font-sans text-sm font-semibold text-ink">
                       Product Architecture
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A9B8CC]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
                       Translating operational bottlenecks into structured web applications, SaaS platforms, and reliable software workflows.
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-sans text-sm font-semibold text-white">
+                    <h3 className="font-sans text-sm font-semibold text-ink">
                       Intelligent Automation
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A9B8CC]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
                       Applying AI models, n8n pipelines, and custom API integrations with deliberate human oversight.
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-sans text-sm font-semibold text-white">
+                    <h3 className="font-sans text-sm font-semibold text-ink">
                       Venture Building
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A9B8CC]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
                       Combining technical execution with product strategy to build businesses and digital platforms built for real markets.
                     </p>
                   </div>
@@ -212,7 +212,7 @@ export function HomePage() {
                 <div className="mt-10">
                   <Link
                     to="/about"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#FFC766] transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-ink"
                   >
                     <span>Read more about my journey and approach</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -225,20 +225,20 @@ export function HomePage() {
       </section>
 
       {/* 3. FEATURED WORK PREVIEW */}
-      <section className="border-t border-white/10 py-24 lg:py-32">
+      <section className="border-t border-line py-24 lg:py-32">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs tabular-nums text-[#FFC766]">02 · Selected Work</p>
-                <h2 className="text-display-section mt-3 font-editorial font-semibold text-white">
+                <p className="font-mono text-xs tabular-nums text-accent">02 · Selected Work</p>
+                <h2 className="text-display-section mt-3 font-editorial font-semibold text-ink">
                   Featured Projects
                 </h2>
               </div>
               <Link
                 to="/projects"
                 data-cursor="EXPLORE"
-                className="inline-flex items-center gap-2 border-b border-[#FFA619]/60 pb-1 text-sm font-medium text-white transition-colors hover:text-[#FFC766]"
+                className="inline-flex items-center gap-2 border-b border-[#FFA619]/60 pb-1 text-sm font-medium text-ink transition-colors hover:text-accent"
               >
                 <span>Explore full project archive</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -247,11 +247,11 @@ export function HomePage() {
           </Reveal>
 
           {featuredProjects.length === 0 ? (
-            <div className="mt-14 border border-white/10 bg-[#071A2F]/60 p-10 text-center">
-              <p className="font-editorial text-2xl text-white">
+            <div className="mt-14 border border-line bg-surface p-10 text-center">
+              <p className="font-editorial text-2xl text-ink">
                 Selected case studies are being curated.
               </p>
-              <p className="mt-2 text-sm text-[#A9B8CC]">
+              <p className="mt-2 text-sm text-muted">
                 Publish and feature verified projects from the portfolio CMS to showcase them here.
               </p>
             </div>
@@ -262,7 +262,7 @@ export function HomePage() {
                 const reverse = index % 2 === 1;
                 return (
                   <Reveal key={project.id}>
-                    <article className="group grid items-center gap-8 border-t border-white/10 pt-10 lg:grid-cols-12 lg:gap-12">
+                    <article className="group grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12">
                       <div className={reverse ? 'lg:order-2 lg:col-span-7' : 'lg:col-span-7'}>
                         <Link
                           to={`/projects/${project.slug}`}
@@ -281,8 +281,8 @@ export function HomePage() {
                       </div>
 
                       <div className={reverse ? 'lg:order-1 lg:col-span-5' : 'lg:col-span-5'}>
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A9B8CC]">
-                          <span className="font-mono tabular-nums text-[#FFC766]">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
+                          <span className="font-mono tabular-nums text-accent">
                             {numberLabel}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -291,21 +291,21 @@ export function HomePage() {
                           <span>{project.status}</span>
                         </div>
 
-                        <h3 className="mt-4 font-editorial text-3xl font-semibold text-white transition-colors group-hover:text-[#FFC766] sm:text-4xl">
+                        <h3 className="mt-4 font-editorial text-3xl font-semibold text-ink transition-colors group-hover:text-accent sm:text-4xl">
                           <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                         </h3>
 
-                        <p className="mt-4 text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+                        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                           {project.short_description}
                         </p>
 
-                        <div className="mt-6 space-y-2 border-t border-white/8 pt-5 text-xs">
-                          <p className="text-[#A9B8CC]">
-                            <span className="text-white/90">Contribution:</span>{' '}
+                        <div className="mt-6 space-y-2 border-t border-line pt-5 text-xs">
+                          <p className="text-muted">
+                            <span className="text-ink-soft font-medium">Contribution:</span>{' '}
                             {project.role_description}
                           </p>
                           {project.technology_stack.length > 0 ? (
-                            <p className="font-mono text-[11px] leading-relaxed text-[#A9B8CC]">
+                            <p className="font-mono text-[11px] leading-relaxed text-muted">
                               {project.technology_stack.join(' · ')}
                             </p>
                           ) : null}
@@ -315,7 +315,7 @@ export function HomePage() {
                           <Link
                             to={`/projects/${project.slug}`}
                             data-cursor="VIEW"
-                            className="inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#FFC766]"
+                            className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
                           >
                             <span>View Case Study</span>
                             <ArrowRight
@@ -335,25 +335,25 @@ export function HomePage() {
       </section>
 
       {/* 4. VENTURES & ENTREPRENEURSHIP PREVIEW */}
-      <section className="border-t border-white/10 bg-[#061425] py-24 lg:py-32">
+      <section className="border-t border-line bg-surface py-24 lg:py-32">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs tabular-nums text-[#FFC766]">
+                <p className="font-mono text-xs tabular-nums text-accent">
                   03 · Entrepreneurship
                 </p>
-                <h2 className="text-display-section mt-3 font-editorial font-semibold text-white">
+                <h2 className="text-display-section mt-3 font-editorial font-semibold text-ink">
                   Ventures &amp; Initiatives
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                   Alongside client engineering, I build companies, platforms, and digital products aimed at solving practical market problems.
                 </p>
               </div>
               <Link
                 to="/ventures"
                 data-cursor="EXPLORE"
-                className="inline-flex items-center gap-2 border-b border-[#FFA619]/60 pb-1 text-sm font-medium text-white transition-colors hover:text-[#FFC766]"
+                className="inline-flex items-center gap-2 border-b border-[#FFA619]/60 pb-1 text-sm font-medium text-ink transition-colors hover:text-accent"
               >
                 <span>Explore all ventures</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -361,39 +361,39 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-14 grid gap-px bg-white/10 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px bg-line lg:grid-cols-3 border border-line">
             {featuredVentures.map((venture, idx) => {
               const safeUrl = sanitizeExternalUrl(venture.website_url);
               return (
                 <Reveal key={venture.id} delay={idx * 0.06} className="h-full">
-                  <div className="flex h-full flex-col justify-between bg-[#061425] p-8 transition-colors duration-300 hover:bg-[#071A2F]">
+                  <div className="flex h-full flex-col justify-between bg-surface p-8 transition-colors duration-300 hover:bg-surface-alt">
                     <div>
                       <div className="flex items-start justify-between gap-4">
                         <VentureMonogram name={venture.name} logoUrl={venture.logo_url} />
-                        <span className="font-mono text-xs tabular-nums text-[#A9B8CC]">
+                        <span className="font-mono text-xs tabular-nums text-muted">
                           0{idx + 1}
                         </span>
                       </div>
 
-                      <p className="mt-7 text-xs text-[#FFC766]">
+                      <p className="mt-7 text-xs font-medium text-accent">
                         {venture.industry} · {venture.my_role}
                       </p>
-                      <h3 className="mt-2 font-editorial text-2xl font-semibold text-white sm:text-3xl">
+                      <h3 className="mt-2 font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                         {venture.name}
                       </h3>
-                      <p className="mt-4 text-sm leading-relaxed text-[#A9B8CC]">
+                      <p className="mt-4 text-sm leading-relaxed text-muted">
                         {venture.description}
                       </p>
                     </div>
 
-                    <div className="mt-8 flex items-center justify-between border-t border-white/8 pt-5 text-xs">
-                      <span className="text-[#A9B8CC]">{venture.status}</span>
+                    <div className="mt-8 flex items-center justify-between border-t border-line pt-5 text-xs">
+                      <span className="text-muted">{venture.status}</span>
                       {safeUrl ? (
                         <a
                           href={safeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-white hover:text-[#FFC766]"
+                          className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent"
                         >
                           <span>Visit</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -401,7 +401,7 @@ export function HomePage() {
                       ) : (
                         <Link
                           to="/ventures"
-                          className="inline-flex items-center gap-1 font-medium text-white hover:text-[#FFC766]"
+                          className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent"
                         >
                           <span>Details</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -418,24 +418,24 @@ export function HomePage() {
 
       {/* 5. CURRENTLY BUILDING (CMS-DRIVEN) */}
       {activeBuilds.length > 0 ? (
-        <section className="border-t border-white/10 py-24 lg:py-28">
+        <section className="border-t border-line py-24 lg:py-28">
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <Reveal>
-                  <p className="font-mono text-xs tabular-nums text-[#FFC766]">
+                  <p className="font-mono text-xs tabular-nums text-accent">
                     04 · Active Focus
                   </p>
-                  <h2 className="text-display-section mt-3 font-editorial font-semibold text-white">
+                  <h2 className="text-display-section mt-3 font-editorial font-semibold text-ink">
                     Currently Building
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#A9B8CC]">
+                  <p className="mt-4 text-sm leading-relaxed text-muted">
                     A live log of products and initiatives actively in motion, updated directly from my portfolio CMS.
                   </p>
                 </Reveal>
               </div>
 
-              <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-8">
+              <div className="divide-y divide-line border-y border-line lg:col-span-8">
                 {activeBuilds.map((item) => {
                   const relatedProject = projects.find(
                     (p) => p.id === item.related_project_id && p.is_published
@@ -445,26 +445,26 @@ export function HomePage() {
                     <Reveal key={item.id}>
                       <div className="py-7 sm:py-8">
                         <div className="flex flex-wrap items-baseline justify-between gap-3">
-                          <h3 className="font-editorial text-2xl font-semibold text-white sm:text-3xl">
+                          <h3 className="font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                             {item.title}
                           </h3>
-                          <span className="font-mono text-xs text-[#FFC766]">
+                          <span className="font-mono text-xs text-accent">
                             {item.status}
                             {formatDisplayDate(item.updated_at)
                               ? ` · Updated ${formatDisplayDate(item.updated_at)}`
                               : ''}
                           </span>
                         </div>
-                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A9B8CC]">
+                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                           {item.description}
                         </p>
                         <div className="mt-4 flex flex-wrap items-center gap-5 text-xs">
                           {relatedVenture ? (
-                            <span className="text-[#A9B8CC]">
+                            <span className="text-muted">
                               Venture:{' '}
                               <Link
                                 to="/ventures"
-                                className="text-white hover:text-[#FFC766]"
+                                className="text-ink hover:text-accent"
                               >
                                 {relatedVenture.name}
                               </Link>
@@ -473,7 +473,7 @@ export function HomePage() {
                           {relatedProject ? (
                             <Link
                               to={`/projects/${relatedProject.slug}`}
-                              className="inline-flex items-center gap-1 font-medium text-[#FFC766] hover:text-white"
+                              className="inline-flex items-center gap-1 font-medium text-accent hover:text-ink"
                             >
                               <span>View project details</span>
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -492,20 +492,20 @@ export function HomePage() {
 
       {/* APPROVED TESTIMONIALS (ONLY RENDERED WHEN VERIFIED ENTRIES EXIST IN CMS) */}
       {approvedTestimonials.length > 0 ? (
-        <section className="border-t border-white/10 bg-[#061425] py-20 lg:py-24">
+        <section className="border-t border-line bg-surface py-20 lg:py-24">
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-            <p className="font-mono text-xs text-[#FFC766]">Client &amp; Collaborator Notes</p>
+            <p className="font-mono text-xs text-accent">Client &amp; Collaborator Notes</p>
             <div className="mt-10 grid gap-10 md:grid-cols-2">
               {approvedTestimonials.map((item) => (
                 <blockquote
                   key={item.id}
-                  className="border border-white/10 bg-[#040F1C] p-8"
+                  className="border border-line bg-canvas p-8"
                 >
-                  <p className="font-editorial text-2xl leading-snug text-white">
+                  <p className="font-editorial text-2xl leading-snug text-ink">
                     &ldquo;{item.testimonial}&rdquo;
                   </p>
-                  <footer className="mt-6 text-xs text-[#A9B8CC]">
-                    <span className="font-semibold text-white">{item.client_name}</span>
+                  <footer className="mt-6 text-xs text-muted">
+                    <span className="font-semibold text-ink">{item.client_name}</span>
                     {item.client_role ? ` · ${item.client_role}` : ''}
                     {item.company ? ` · ${item.company}` : ''}
                   </footer>
@@ -517,15 +517,15 @@ export function HomePage() {
       ) : null}
 
       {/* 6. CLOSING INVITATION */}
-      <section className="border-t border-white/10 bg-gradient-to-b from-[#040F1C] via-[#071A2F]/60 to-[#030B15] py-28 lg:py-36">
+      <section className="border-t border-line bg-gradient-to-b from-canvas via-surface-alt/70 to-chrome py-28 lg:py-36">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="font-mono text-xs tabular-nums text-[#FFC766]">05 · Next Conversation</p>
-              <h2 className="mt-4 font-editorial text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+              <p className="font-mono text-xs tabular-nums text-accent">05 · Next Conversation</p>
+              <h2 className="mt-4 font-editorial text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
                 {closingHeadline}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#A9B8CC] sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
                 {closingSubcopy}
               </p>
 
@@ -542,11 +542,11 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => void handleCopyEmail()}
-                  className="inline-flex items-center gap-2 border border-white/18 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#FFA619]/70 hover:text-[#FFC766]"
+                  className="inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-[#FFA619]/70 hover:text-accent"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="h-4 w-4 text-[#FFC766]" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-accent" aria-hidden="true" />
                       <span>Email Copied</span>
                     </>
                   ) : (
@@ -562,7 +562,7 @@ export function HomePage() {
                     href={`https://wa.me/${whatsappDigits}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-3 text-sm text-[#A9B8CC] transition-colors hover:text-[#FFC766]"
+                    className="inline-flex items-center gap-1.5 px-3 py-3 text-sm text-muted transition-colors hover:text-accent"
                   >
                     <span>WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

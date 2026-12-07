@@ -25,23 +25,23 @@ export function Footer() {
   const whatsappDigits = profile.phone.replace(/[^\d]/g, '');
 
   return (
-    <footer className="border-t border-white/10 bg-[#030B15]">
+    <footer className="border-t border-line bg-chrome">
       <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Editorial Brand Statement */}
           <div className="lg:col-span-6">
-            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               {profile.full_name}
             </h2>
-            <p className="mt-3 text-sm text-[#A9B8CC]">{profile.headline}</p>
-            <p className="mt-6 max-w-md font-editorial text-xl italic text-[#FFC766]/90">
+            <p className="mt-3 text-sm text-muted">{profile.headline}</p>
+            <p className="mt-6 max-w-md font-editorial text-xl italic text-accent">
               &ldquo;{tagline}&rdquo;
             </p>
           </div>
 
           {/* Navigation */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#A9B8CC]">
+            <h3 className="font-sans text-xs font-semibold tracking-[0.14em] text-muted">
               Navigation
             </h3>
             <ul className="mt-5 space-y-3">
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-sm text-white/80 transition-colors hover:text-[#FFC766]"
+                    className="text-sm text-ink-soft transition-colors hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -60,7 +60,7 @@ export function Footer() {
 
           {/* Direct Channels (Verified only) */}
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-xs font-semibold tracking-[0.14em] text-[#A9B8CC]">
+            <h3 className="font-sans text-xs font-semibold tracking-[0.14em] text-muted">
               Connect
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
@@ -73,7 +73,7 @@ export function Footer() {
                       href={safe}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-[#FFC766]"
+                      className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-accent"
                     >
                       <span>{link.platform}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="text-white/80 transition-colors hover:text-[#FFC766]"
+                  className="text-ink-soft transition-colors hover:text-accent"
                 >
                   {profile.email}
                 </a>
@@ -95,7 +95,7 @@ export function Footer() {
                     href={`https://wa.me/${whatsappDigits}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-[#FFC766]"
+                    className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-accent"
                   >
                     <span>WhatsApp ({profile.phone})</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/8 pt-8 text-xs text-[#A9B8CC] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {profile.full_name}. All rights reserved.
           </p>
@@ -115,7 +115,7 @@ export function Footer() {
             <span aria-hidden="true">·</span>
             <a
               href="https://godsfavour.faiiya.com.ng"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-ink"
             >
               godsfavour.faiiya.com.ng
             </a>

@@ -54,16 +54,16 @@ export function ProjectDetailPage() {
   if (!project) {
     return (
       <div className="mx-auto max-w-[1360px] px-5 pt-36 pb-28 sm:px-8 lg:px-12">
-        <p className="font-mono text-xs text-[#FFC766]">Case Study Unavailable</p>
-        <h1 className="mt-4 font-editorial text-4xl font-semibold text-white sm:text-5xl">
+        <p className="font-mono text-xs text-accent">Case Study Unavailable</p>
+        <h1 className="mt-4 font-editorial text-4xl font-semibold text-ink sm:text-5xl">
           This project could not be found.
         </h1>
-        <p className="mt-4 max-w-lg text-sm text-[#A9B8CC]">
+        <p className="mt-4 max-w-lg text-sm text-muted">
           It may still be a draft awaiting verification or the link may have moved.
         </p>
         <Link
           to="/projects"
-          className="mt-8 inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm font-medium text-white hover:border-[#FFA619] hover:text-[#FFC766]"
+          className="mt-8 inline-flex items-center gap-2 border border-line-strong px-6 py-3 text-sm font-medium text-ink hover:border-[#FFA619] hover:text-accent"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Projects</span>
@@ -90,22 +90,22 @@ export function ProjectDetailPage() {
     <article className="pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {!project.is_published ? (
-          <div className="mb-8 border border-[#FFA619]/50 bg-[#FFA619]/10 px-5 py-3 text-xs text-[#FFC766]">
+          <div className="mb-8 border border-[#FFA619]/50 bg-[#FFA619]/12 px-5 py-3 text-xs text-accent">
             Admin Draft Preview — This project is not publicly visible until verified and published.
           </div>
         ) : null}
 
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#A9B8CC] transition-colors hover:text-[#FFC766]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Project Archive</span>
         </Link>
 
         {/* Case Study Header */}
-        <header className="mt-8 border-b border-white/10 pb-12">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#FFC766]">
+        <header className="mt-8 border-b border-line pb-12">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-accent">
             <span>{project.category}</span>
             <span aria-hidden="true">·</span>
             <span>{project.status}</span>
@@ -113,27 +113,27 @@ export function ProjectDetailPage() {
             <span>{project.contribution_type}</span>
           </div>
 
-          <h1 className="text-display-hero mt-5 max-w-4xl font-editorial font-semibold text-white">
+          <h1 className="text-display-hero mt-5 max-w-4xl font-editorial font-semibold text-ink">
             {project.title}
           </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#A9B8CC] sm:text-lg">
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
             {project.short_description}
           </p>
 
-          <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="font-mono text-[11px] text-[#A9B8CC]">Role &amp; Contribution</p>
-              <p className="mt-1.5 text-sm text-white">{project.role_description}</p>
+              <p className="font-mono text-[11px] text-muted">Role &amp; Contribution</p>
+              <p className="mt-1.5 text-sm text-ink">{project.role_description}</p>
             </div>
             <div>
-              <p className="font-mono text-[11px] text-[#A9B8CC]">Current Status</p>
-              <p className="mt-1.5 text-sm text-white">{project.status}</p>
+              <p className="font-mono text-[11px] text-muted">Current Status</p>
+              <p className="mt-1.5 text-sm text-ink">{project.status}</p>
             </div>
             {startLabel || endLabel ? (
               <div>
-                <p className="font-mono text-[11px] text-[#A9B8CC]">Timeline</p>
-                <p className="mt-1.5 text-sm text-white">
+                <p className="font-mono text-[11px] text-muted">Timeline</p>
+                <p className="mt-1.5 text-sm text-ink">
                   {startLabel && endLabel
                     ? `${startLabel} — ${endLabel}`
                     : endLabel || startLabel}
@@ -142,14 +142,14 @@ export function ProjectDetailPage() {
             ) : null}
             {safeLiveUrl || safeGithubUrl ? (
               <div>
-                <p className="font-mono text-[11px] text-[#A9B8CC]">External Links</p>
+                <p className="font-mono text-[11px] text-muted">External Links</p>
                 <div className="mt-1.5 flex flex-wrap gap-4 text-sm">
                   {safeLiveUrl ? (
                     <a
                       href={safeLiveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#FFC766] hover:text-white"
+                      className="inline-flex items-center gap-1 font-medium text-accent hover:text-ink"
                     >
                       <span>Live Project</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,7 +160,7 @@ export function ProjectDetailPage() {
                       href={safeGithubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-white hover:text-[#FFC766]"
+                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent"
                     >
                       <span>GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -188,12 +188,12 @@ export function ProjectDetailPage() {
           <div className="space-y-14 lg:col-span-8">
             {narrativeSections.map((sec) => (
               <Reveal key={sec.label}>
-                <section className="border-t border-white/10 pt-8">
-                  <p className="font-mono text-xs text-[#FFC766]">{sec.label}</p>
-                  <h2 className="mt-2 font-editorial text-3xl font-semibold text-white">
+                <section className="border-t border-line pt-8">
+                  <p className="font-mono text-xs text-accent">{sec.label}</p>
+                  <h2 className="mt-2 font-editorial text-3xl font-semibold text-ink">
                     {sec.heading}
                   </h2>
-                  <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#A9B8CC]">
+                  <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-muted">
                     {sec.body}
                   </p>
                 </section>
@@ -204,17 +204,17 @@ export function ProjectDetailPage() {
           {/* Sticky Sidebar: Features & Technology Stack */}
           <aside className="space-y-10 lg:col-span-4">
             {project.features.length > 0 ? (
-              <div className="border border-white/10 bg-[#061425] p-7">
-                <h2 className="font-editorial text-2xl font-semibold text-white">
+              <div className="border border-line bg-surface p-7">
+                <h2 className="font-editorial text-2xl font-semibold text-ink">
                   Key Capabilities
                 </h2>
-                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#A9B8CC]">
+                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
                   {project.features.map((feat, idx) => (
                     <li
                       key={`${feat}-${idx}`}
-                      className="flex items-start gap-3 border-b border-white/6 pb-3 last:border-b-0 last:pb-0"
+                      className="flex items-start gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0"
                     >
-                      <span className="font-mono text-[11px] tabular-nums text-[#FFC766]">
+                      <span className="font-mono text-[11px] tabular-nums text-accent">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span>{feat}</span>
@@ -225,13 +225,13 @@ export function ProjectDetailPage() {
             ) : null}
 
             {project.technology_stack.length > 0 ? (
-              <div className="border border-white/10 bg-[#061425] p-7">
-                <h2 className="font-editorial text-2xl font-semibold text-white">
+              <div className="border border-line bg-surface p-7">
+                <h2 className="font-editorial text-2xl font-semibold text-ink">
                   Technologies Used
                 </h2>
-                <ul className="mt-4 divide-y divide-white/8 text-sm text-[#A9B8CC]">
+                <ul className="mt-4 divide-y divide-line text-sm text-muted">
                   {project.technology_stack.map((tech) => (
-                    <li key={tech} className="py-2.5 font-mono text-xs text-white/90">
+                    <li key={tech} className="py-2.5 font-mono text-xs text-ink-soft">
                       {tech}
                     </li>
                   ))}
@@ -243,9 +243,9 @@ export function ProjectDetailPage() {
 
         {/* Project Gallery & Lightbox */}
         {galleryItems.length > 0 ? (
-          <section className="mt-20 border-t border-white/10 pt-12">
-            <p className="font-mono text-xs text-[#FFC766]">Visual Gallery</p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold text-white">
+          <section className="mt-20 border-t border-line pt-12">
+            <p className="font-mono text-xs text-accent">Visual Gallery</p>
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-ink">
               Screenshots &amp; Artefacts
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,7 +255,7 @@ export function ProjectDetailPage() {
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
                   data-cursor="OPEN"
-                  className="group text-left border border-white/10 bg-[#061425] transition-colors hover:border-[#FFA619]/50"
+                  className="group text-left border border-line bg-surface transition-colors hover:border-[#FFA619]/50"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
@@ -270,7 +270,7 @@ export function ProjectDetailPage() {
                     </span>
                   </div>
                   {item.caption ? (
-                    <p className="p-4 text-xs text-[#A9B8CC]">{item.caption}</p>
+                    <p className="p-4 text-xs text-muted">{item.caption}</p>
                   ) : null}
                 </button>
               ))}
@@ -280,17 +280,17 @@ export function ProjectDetailPage() {
 
         {/* Related Published Projects */}
         {relatedProjects.length > 0 ? (
-          <section className="mt-24 border-t border-white/10 pt-14">
+          <section className="mt-24 border-t border-line pt-14">
             <div className="flex items-end justify-between">
               <div>
-                <p className="font-mono text-xs text-[#FFC766]">Continue Exploring</p>
-                <h2 className="mt-2 font-editorial text-3xl font-semibold text-white">
+                <p className="font-mono text-xs text-accent">Continue Exploring</p>
+                <h2 className="mt-2 font-editorial text-3xl font-semibold text-ink">
                   Related Projects
                 </h2>
               </div>
               <Link
                 to="/projects"
-                className="text-xs font-medium text-[#A9B8CC] hover:text-[#FFC766]"
+                className="text-xs font-medium text-muted hover:text-accent"
               >
                 All Projects
               </Link>
@@ -301,18 +301,18 @@ export function ProjectDetailPage() {
                   key={rel.id}
                   to={`/projects/${rel.slug}`}
                   data-cursor="VIEW"
-                  className="group border border-white/10 bg-[#061425] p-7 transition-colors hover:border-[#FFA619]/40"
+                  className="group border border-line bg-surface p-7 transition-colors hover:border-[#FFA619]/45"
                 >
-                  <p className="text-xs text-[#A9B8CC]">
+                  <p className="text-xs text-muted">
                     {rel.category} · {rel.status}
                   </p>
-                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-white group-hover:text-[#FFC766]">
+                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-ink group-hover:text-accent">
                     {rel.title}
                   </h3>
-                  <p className="mt-3 line-clamp-2 text-sm text-[#A9B8CC]">
+                  <p className="mt-3 line-clamp-2 text-sm text-muted">
                     {rel.short_description}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-white group-hover:text-[#FFC766]">
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-ink group-hover:text-accent">
                     <span>Read Case Study</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>

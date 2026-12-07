@@ -66,19 +66,19 @@ export function ProjectsPage() {
     <div className="pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <p className="font-mono text-xs text-[#FFC766]">Project Archive</p>
+          <p className="font-mono text-xs text-accent">Project Archive</p>
           <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <h1 className="text-display-section font-editorial font-semibold text-white">
+              <h1 className="text-display-section font-editorial font-semibold text-ink">
                 Selected Works &amp; Case Studies
               </h1>
-              <p className="mt-4 text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                 Verified software builds, automation workflows, custom WordPress systems, and web platforms. Only verified and published records appear publicly.
               </p>
             </div>
 
-            {/* Desktop layout toggle (horizontal showcase vs editorial index) */}
-            <div className="hidden items-center gap-1 border border-white/12 bg-[#071A2F]/60 p-1 lg:inline-flex">
+            {/* Desktop layout toggle */}
+            <div className="hidden items-center gap-1 border border-line bg-surface p-1 lg:inline-flex">
               <button
                 type="button"
                 onClick={() => setViewMode('horizontal')}
@@ -86,7 +86,7 @@ export function ProjectsPage() {
                   'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors',
                   viewMode === 'horizontal'
                     ? 'bg-[#FFA619] text-[#040F1C]'
-                    : 'text-[#A9B8CC] hover:text-white'
+                    : 'text-muted hover:text-ink'
                 )}
               >
                 <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -99,7 +99,7 @@ export function ProjectsPage() {
                   'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors',
                   viewMode === 'index'
                     ? 'bg-[#FFA619] text-[#040F1C]'
-                    : 'text-[#A9B8CC] hover:text-white'
+                    : 'text-muted hover:text-ink'
                 )}
               >
                 <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -113,7 +113,7 @@ export function ProjectsPage() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mt-10 flex flex-wrap items-center gap-2 border-y border-white/10 py-4"
+          className="mt-10 flex flex-wrap items-center gap-2 border-y border-line py-4"
         >
           {availableCategories.map((category) => {
             const active = selectedCategory === category;
@@ -127,34 +127,34 @@ export function ProjectsPage() {
                 className={cn(
                   'px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
                   active
-                    ? 'bg-[#07294D] text-[#FFC766] border border-[#FFA619]/45'
-                    : 'border border-transparent text-[#A9B8CC] hover:text-white'
+                    ? 'bg-active-bg text-accent border border-[#FFA619]/50'
+                    : 'border border-transparent text-muted hover:text-ink'
                 )}
               >
                 {category}
               </button>
             );
           })}
-          <span className="ml-auto font-mono text-xs tabular-nums text-[#A9B8CC]">
+          <span className="ml-auto font-mono text-xs tabular-nums text-muted">
             {filteredProjects.length}{' '}
             {filteredProjects.length === 1 ? 'project' : 'projects'}
           </span>
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="mt-14 border border-white/10 bg-[#071A2F]/50 p-12 text-center">
-            <p className="font-editorial text-2xl text-white">No published projects in this category yet.</p>
-            <p className="mt-2 text-sm text-[#A9B8CC]">
+          <div className="mt-14 border border-line bg-surface p-12 text-center">
+            <p className="font-editorial text-2xl text-ink">No published projects in this category yet.</p>
+            <p className="mt-2 text-sm text-muted">
               Try selecting another category or check back as more projects are verified and published.
             </p>
           </div>
         ) : (
           <>
-            {/* DESKTOP HORIZONTAL EXPLORATION PANEL (NO SCROLL-HIJACKING) */}
+            {/* DESKTOP HORIZONTAL EXPLORATION PANEL */}
             {viewMode === 'horizontal' ? (
               <div className="mt-12 hidden lg:block">
                 <div className="mb-5 flex items-center justify-between">
-                  <p className="text-xs text-[#A9B8CC]">
+                  <p className="text-xs text-muted">
                     Scroll horizontally or use controls to explore case study panels
                   </p>
                   <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ export function ProjectsPage() {
                       type="button"
                       onClick={() => scrollTrack('prev')}
                       aria-label="Scroll projects left"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#FFA619] hover:text-[#FFC766]"
+                      className="inline-flex h-10 w-10 items-center justify-center border border-line-strong text-ink transition-colors hover:border-[#FFA619] hover:text-accent"
                     >
                       <ArrowLeft className="h-4 w-4" />
                     </button>
@@ -170,7 +170,7 @@ export function ProjectsPage() {
                       type="button"
                       onClick={() => scrollTrack('next')}
                       aria-label="Scroll projects right"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#FFA619] hover:text-[#FFC766]"
+                      className="inline-flex h-10 w-10 items-center justify-center border border-line-strong text-ink transition-colors hover:border-[#FFA619] hover:text-accent"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </button>
@@ -189,7 +189,7 @@ export function ProjectsPage() {
                     return (
                       <article
                         key={project.id}
-                        className="group w-[620px] shrink-0 snap-start border border-white/10 bg-[#061425] transition-colors hover:border-[#FFA619]/35"
+                        className="group w-[620px] shrink-0 snap-start border border-line bg-surface transition-colors hover:border-[#FFA619]/45"
                       >
                         <Link
                           to={`/projects/${project.slug}`}
@@ -202,29 +202,29 @@ export function ProjectsPage() {
                             slug={project.slug}
                             imageUrl={project.cover_image}
                             indexLabel={num}
-                            className="aspect-[16/10] w-full border-0 border-b border-white/10"
+                            className="aspect-[16/10] w-full border-0 border-b border-line"
                           />
                         </Link>
                         <div className="p-8">
-                          <div className="flex items-center gap-2.5 text-xs text-[#A9B8CC]">
-                            <span className="font-mono tabular-nums text-[#FFC766]">{num}</span>
+                          <div className="flex items-center gap-2.5 text-xs text-muted">
+                            <span className="font-mono tabular-nums text-accent">{num}</span>
                             <span aria-hidden="true">·</span>
                             <span>{project.category}</span>
                             <span aria-hidden="true">·</span>
                             <span>{project.status}</span>
                           </div>
-                          <h2 className="mt-3 font-editorial text-3xl font-semibold text-white transition-colors group-hover:text-[#FFC766]">
+                          <h2 className="mt-3 font-editorial text-3xl font-semibold text-ink transition-colors group-hover:text-accent">
                             <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                           </h2>
-                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#A9B8CC]">
+                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
                             {project.short_description}
                           </p>
-                          <div className="mt-5 border-t border-white/8 pt-4 text-xs text-[#A9B8CC]">
+                          <div className="mt-5 border-t border-line pt-4 text-xs text-muted">
                             <p>
-                              <span className="text-white/90">Role:</span> {project.role_description}
+                              <span className="text-ink-soft font-medium">Role:</span> {project.role_description}
                             </p>
                             {project.technology_stack.length > 0 ? (
-                              <p className="mt-2 font-mono text-[11px] text-[#A9B8CC]/90">
+                              <p className="mt-2 font-mono text-[11px] text-muted">
                                 {project.technology_stack.join(' · ')}
                               </p>
                             ) : null}
@@ -233,7 +233,7 @@ export function ProjectsPage() {
                             <Link
                               to={`/projects/${project.slug}`}
                               data-cursor="VIEW"
-                              className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#FFC766]"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent"
                             >
                               <span>Read Case Study</span>
                               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -247,8 +247,8 @@ export function ProjectsPage() {
               </div>
             ) : null}
 
-            {/* EDITORIAL INDEX VIEW (ALWAYS USED ON MOBILE, OPTIONAL ON DESKTOP) */}
-            <div className={cn('mt-12 divide-y divide-white/10', viewMode === 'horizontal' && 'lg:hidden')}>
+            {/* EDITORIAL INDEX VIEW */}
+            <div className={cn('mt-12 divide-y divide-line', viewMode === 'horizontal' && 'lg:hidden')}>
               {filteredProjects.map((project, idx) => {
                 const num = String(idx + 1).padStart(2, '0');
                 return (
@@ -267,25 +267,25 @@ export function ProjectsPage() {
                         </Link>
                       </div>
                       <div className="lg:col-span-7">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A9B8CC]">
-                          <span className="font-mono tabular-nums text-[#FFC766]">{num}</span>
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
+                          <span className="font-mono tabular-nums text-accent">{num}</span>
                           <span aria-hidden="true">·</span>
                           <span>{project.category}</span>
                           <span aria-hidden="true">·</span>
                           <span>{project.status}</span>
                         </div>
-                        <h2 className="mt-3 font-editorial text-3xl font-semibold text-white transition-colors group-hover:text-[#FFC766] sm:text-4xl">
+                        <h2 className="mt-3 font-editorial text-3xl font-semibold text-ink transition-colors group-hover:text-accent sm:text-4xl">
                           <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                         </h2>
-                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
                           {project.short_description}
                         </p>
-                        <p className="mt-4 text-xs text-[#A9B8CC]">
-                          <span className="text-white/90">Contribution:</span>{' '}
+                        <p className="mt-4 text-xs text-muted">
+                          <span className="text-ink-soft font-medium">Contribution:</span>{' '}
                           {project.role_description}
                         </p>
                         {project.technology_stack.length > 0 ? (
-                          <p className="mt-2 font-mono text-[11px] text-[#A9B8CC]">
+                          <p className="mt-2 font-mono text-[11px] text-muted">
                             {project.technology_stack.join(' · ')}
                           </p>
                         ) : null}
@@ -293,7 +293,7 @@ export function ProjectsPage() {
                           <Link
                             to={`/projects/${project.slug}`}
                             data-cursor="VIEW"
-                            className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#FFC766]"
+                            className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent"
                           >
                             <span>View Case Study</span>
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -44,76 +44,76 @@ export function AdminEducationPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-white/10 pb-6">
-        <p className="font-mono text-xs text-[#FFC766]">Education &amp; Certifications</p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
+      <div className="border-b border-line pb-6">
+        <p className="font-mono text-xs text-accent">Education &amp; Certifications</p>
+        <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
           Education ({data.education.length})
         </h1>
-        <p className="mt-1 text-xs text-[#A9B8CC]">
+        <p className="mt-1 text-xs text-muted">
           Add verified academic credentials, training programmes, or certifications.
         </p>
       </div>
 
       <form
         onSubmit={(e) => void handleAdd(e)}
-        className="grid gap-4 border border-white/12 bg-[#061425] p-6 sm:grid-cols-2"
+        className="grid gap-4 border border-line bg-surface p-6 sm:grid-cols-2"
       >
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Institution *</label>
+          <label className="block text-xs text-muted">Institution *</label>
           <input
             type="text"
             required
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Qualification / Certificate *</label>
+          <label className="block text-xs text-muted">Qualification / Certificate *</label>
           <input
             type="text"
             required
             value={qualification}
             onChange={(e) => setQualification(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Field of Study</label>
+          <label className="block text-xs text-muted">Field of Study</label>
           <input
             type="text"
             value={fieldOfStudy}
             onChange={(e) => setFieldOfStudy(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Start</label>
+            <label className="block text-xs text-muted">Start</label>
             <input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3 py-2.5 text-xs text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
             />
           </div>
           <div>
-            <label className="block text-xs text-[#A9B8CC]">End</label>
+            <label className="block text-xs text-muted">End</label>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3 py-2.5 text-xs text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
             />
           </div>
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs text-[#A9B8CC]">Description</label>
+          <label className="block text-xs text-muted">Description</label>
           <textarea
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
         <div className="sm:col-span-2">
@@ -128,21 +128,21 @@ export function AdminEducationPage() {
       </form>
 
       {data.education.length === 0 ? (
-        <p className="border border-white/10 bg-[#061425] p-6 text-xs text-[#A9B8CC]">
+        <p className="border border-line bg-surface p-6 text-xs text-muted">
           No education or training records added yet.
         </p>
       ) : (
-        <div className="divide-y divide-white/10 border border-white/10 bg-[#061425]">
+        <div className="divide-y divide-line border border-line bg-surface">
           {data.education.map((edu) => (
             <div key={edu.id} className="flex flex-wrap items-start justify-between gap-4 p-5">
               <div>
-                <p className="font-medium text-white">
+                <p className="font-medium text-ink">
                   {edu.qualification}
                   {edu.field_of_study ? ` — ${edu.field_of_study}` : ''}
                 </p>
-                <p className="mt-1 text-xs text-[#A9B8CC]">{edu.institution}</p>
+                <p className="mt-1 text-xs text-muted">{edu.institution}</p>
                 {edu.start_date || edu.end_date ? (
-                  <p className="mt-1 font-mono text-xs text-[#FFC766]">
+                  <p className="mt-1 font-mono text-xs text-accent">
                     {[formatDisplayDate(edu.start_date), formatDisplayDate(edu.end_date)]
                       .filter(Boolean)
                       .join(' — ')}
@@ -155,7 +155,7 @@ export function AdminEducationPage() {
                   onClick={() =>
                     void upsertEducation({ ...edu, is_published: !edu.is_published })
                   }
-                  className="border border-white/15 px-3 py-1 text-[#A9B8CC] hover:text-white"
+                  className="border border-line-strong px-3 py-1 text-muted hover:text-ink"
                 >
                   {edu.is_published ? 'Published' : 'Draft'}
                 </button>
@@ -163,7 +163,7 @@ export function AdminEducationPage() {
                   type="button"
                   onClick={() => void deleteEducation(edu.id)}
                   aria-label="Delete education entry"
-                  className="text-red-300 hover:text-red-200"
+                  className="text-red-600 hover:text-red-500 dark:text-red-300 dark:hover:text-red-200"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

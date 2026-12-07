@@ -1,6 +1,7 @@
-import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
@@ -13,6 +14,9 @@ export function AdminLoginPage() {
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [mode, setMode] = useState<'login' | 'forgot' | 'recovery'>(() => {
     if (typeof window !== 'undefined' && window.location.hash.includes('type=recovery')) {
       return 'recovery';
@@ -122,31 +126,32 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[#040F1C] px-5 py-10 text-white sm:px-8">
-      <div>
+    <div className="flex min-h-screen flex-col justify-between bg-canvas px-5 py-8 text-ink transition-colors duration-200 sm:px-8">
+      <div className="flex items-center justify-between gap-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs text-[#A9B8CC] transition-colors hover:text-[#FFC766]"
+          className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Portfolio</span>
         </Link>
+        <ThemeToggle />
       </div>
 
-      <div className="mx-auto my-auto w-full max-w-md border border-white/12 bg-[#061425] p-8 sm:p-10">
-        <div className="flex items-center gap-3 text-[#FFC766]">
+      <div className="mx-auto my-auto w-full max-w-md border border-line bg-surface p-8 sm:p-10">
+        <div className="flex items-center gap-3 text-accent">
           <Lock className="h-5 w-5" aria-hidden="true" />
           <span className="font-mono text-xs">Private Administration</span>
         </div>
 
-        <h1 className="mt-4 font-editorial text-3xl font-semibold text-white">
+        <h1 className="mt-4 font-editorial text-3xl font-semibold text-ink">
           {mode === 'recovery'
             ? 'Set New Password'
             : mode === 'forgot'
               ? 'Reset Admin Password'
               : 'Portfolio CMS Sign In'}
         </h1>
-        <p className="mt-2 text-sm text-[#A9B8CC]">
+        <p className="mt-2 text-sm text-muted">
           Restricted to authorised administrator accounts. Public registration is disabled.
         </p>
 
@@ -154,50 +159,80 @@ export function AdminLoginPage() {
           mode === 'recovery' ? (
             <form onSubmit={(e) => void handleUpdatePassword(e)} className="mt-8 space-y-5">
               <div>
-                <label htmlFor="new-password" className="block text-xs font-medium text-[#A9B8CC]">
+                <label htmlFor="new-password" className="block text-xs font-medium text-muted">
                   New Password
                 </label>
-                <input
-                  id="new-password"
-                  type="password"
-                  required
-                  minLength={8}
-                  autoComplete="new-password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="mt-2 w-full border border-white/15 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
-                />
+                <div className="relative mt-2">
+                  <input
+                    id="new-password"
+                    type={showNewPassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    className="w-full border border-line-strong bg-canvas py-3 pl-4 pr-11 text-sm text-ink focus:border-[#FFA619]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword((v) => !v)}
+                    aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
+                    className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted transition-colors hover:text-ink"
+                  >
+                    {showNewPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="confirm-password"
-                  className="block text-xs font-medium text-[#A9B8CC]"
+                  className="block text-xs font-medium text-muted"
                 >
                   Confirm New Password
                 </label>
-                <input
-                  id="confirm-password"
-                  type="password"
-                  required
-                  minLength={8}
-                  autoComplete="new-password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="mt-2 w-full border border-white/15 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
-                />
+                <div className="relative mt-2">
+                  <input
+                    id="confirm-password"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full border border-line-strong bg-canvas py-3 pl-4 pr-11 text-sm text-ink focus:border-[#FFA619]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((v) => !v)}
+                    aria-label={
+                      showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                    }
+                    className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted transition-colors hover:text-ink"
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               {error ? (
                 <div
                   role="alert"
-                  className="border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200"
+                  className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-200"
                 >
                   {error}
                 </div>
               ) : null}
               {notice ? (
-                <div className="border border-[#FFA619]/40 bg-[#071A2F] px-4 py-3 text-xs text-[#FFC766]">
+                <div className="border border-[#FFA619]/40 bg-surface-alt px-4 py-3 text-xs text-accent">
                   {notice}
                 </div>
               ) : null}
@@ -213,7 +248,7 @@ export function AdminLoginPage() {
           ) : mode === 'forgot' ? (
             <form onSubmit={(e) => void handleSendReset(e)} className="mt-8 space-y-5">
               <div>
-                <label htmlFor="reset-email" className="block text-xs font-medium text-[#A9B8CC]">
+                <label htmlFor="reset-email" className="block text-xs font-medium text-muted">
                   Administrator Email
                 </label>
                 <input
@@ -224,20 +259,20 @@ export function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="godsfavourinnocent@gmail.com"
-                  className="mt-2 w-full border border-white/15 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
+                  className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                 />
               </div>
 
               {error ? (
                 <div
                   role="alert"
-                  className="border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200"
+                  className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-200"
                 >
                   {error}
                 </div>
               ) : null}
               {notice ? (
-                <div className="border border-[#FFA619]/40 bg-[#071A2F] px-4 py-3 text-xs text-[#FFC766]">
+                <div className="border border-[#FFA619]/40 bg-surface-alt px-4 py-3 text-xs text-accent">
                   {notice}
                 </div>
               ) : null}
@@ -257,7 +292,7 @@ export function AdminLoginPage() {
                   setError(null);
                   setNotice(null);
                 }}
-                className="w-full text-center text-xs text-[#A9B8CC] hover:text-white"
+                className="w-full text-center text-xs text-muted hover:text-ink"
               >
                 Back to password sign in
               </button>
@@ -265,7 +300,7 @@ export function AdminLoginPage() {
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="mt-8 space-y-5">
               <div>
-                <label htmlFor="admin-email" className="block text-xs font-medium text-[#A9B8CC]">
+                <label htmlFor="admin-email" className="block text-xs font-medium text-muted">
                   Administrator Email
                 </label>
                 <input
@@ -276,7 +311,7 @@ export function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="godsfavourinnocent@gmail.com"
-                  className="mt-2 w-full border border-white/15 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
+                  className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                 />
               </div>
 
@@ -284,7 +319,7 @@ export function AdminLoginPage() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="admin-password"
-                    className="block text-xs font-medium text-[#A9B8CC]"
+                    className="block text-xs font-medium text-muted"
                   >
                     Password
                   </label>
@@ -295,26 +330,40 @@ export function AdminLoginPage() {
                       setError(null);
                       setNotice(null);
                     }}
-                    className="text-xs text-[#FFC766] hover:text-white"
+                    className="text-xs text-accent hover:text-ink"
                   >
                     Forgot password?
                   </button>
                 </div>
-                <input
-                  id="admin-password"
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="mt-2 w-full border border-white/15 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
-                />
+                <div className="relative mt-2">
+                  <input
+                    id="admin-password"
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full border border-line-strong bg-canvas py-3 pl-4 pr-11 text-sm text-ink focus:border-[#FFA619]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted transition-colors hover:text-ink"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               {error ? (
                 <div
                   role="alert"
-                  className="border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200"
+                  className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-200"
                 >
                   {error}
                 </div>
@@ -331,15 +380,15 @@ export function AdminLoginPage() {
           )
         ) : (
           <div className="mt-8 space-y-5">
-            <div className="border border-[#FFA619]/30 bg-[#071A2F] p-5 text-xs leading-relaxed text-[#A9B8CC]">
-              <div className="flex items-center gap-2 font-medium text-[#FFC766]">
+            <div className="border border-[#FFA619]/35 bg-surface-alt p-5 text-xs leading-relaxed text-muted">
+              <div className="flex items-center gap-2 font-medium text-accent">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Supabase Environment Not Connected Yet</span>
               </div>
               <p className="mt-2.5">
-                Once you set <code className="font-mono text-white">VITE_SUPABASE_URL</code> and{' '}
-                <code className="font-mono text-white">VITE_SUPABASE_ANON_KEY</code> and run the SQL
-                migrations in <code className="font-mono text-white">supabase/migrations/</code>, this
+                Once you set <code className="font-mono text-ink">VITE_SUPABASE_URL</code> and{' '}
+                <code className="font-mono text-ink">VITE_SUPABASE_ANON_KEY</code> and run the SQL
+                migrations in <code className="font-mono text-ink">supabase/migrations/</code>, this
                 login screen enforces real Supabase Auth and row-level administrator checks.
               </p>
               <p className="mt-2">
@@ -359,7 +408,7 @@ export function AdminLoginPage() {
         )}
       </div>
 
-      <p className="text-center text-xs text-[#A9B8CC]">
+      <p className="text-center text-xs text-muted">
         Godsfavour Innocent · godsfavour.faiiya.com.ng
       </p>
     </div>

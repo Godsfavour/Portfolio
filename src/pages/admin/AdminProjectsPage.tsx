@@ -1,5 +1,6 @@
 import {
   CheckCircle2,
+  DatabaseBackup,
   Eye,
   Plus,
   Search,
@@ -11,6 +12,7 @@ import {
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { INITIAL_PORTFOLIO_DATA } from '../../data/initialPortfolioData';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { uploadPortfolioAsset } from '../../lib/supabase';
 import { cn, generateLocalId, slugify } from '../../lib/utils';
@@ -112,6 +114,7 @@ export function AdminProjectsPage() {
   const [techInput, setTechInput] = useState('');
   const [featuresInput, setFeaturesInput] = useState('');
   const [saving, setSaving] = useState(false);
+  const [syncingCatalogue, setSyncingCatalogue] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [verifyConfirmProject, setVerifyConfirmProject] = useState<Project | null>(null);
@@ -122,6 +125,61 @@ export function AdminProjectsPage() {
     description: 'Create, verify, edit, feature, and publish portfolio projects.',
     path: '/admin/projects',
   });
+
+  const missingOrSparseCount = useMemo(() => {
+    const existingById = new Map(data.projects.map((p) => [p.id, p]));
+    let count = 0;
+    for (const seed of INITIAL_PORTFOLIO_DATA.projects) {
+      const current = existingById.get(seed.id);
+      if (!current || (!current.full_description.trim() && seed.full_description.trim())) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [data.projects]);
+
+  const handleSyncInitialCatalogue = async () => {
+    setSyncingCatalogue(true);
+    setStatusMessage(null);
+    try {
+      const existingById = new Map(data.projects.map((p) => [p.id, p]));
+      let synced = 0;
+      for (const seed of INITIAL_PORTFOLIO_DATA.projects) {
+        const current = existingById.get(seed.id);
+        if (!current) {
+          await upsertProject(seed);
+          synced += 1;
+        } else if (!current.full_description.trim() && seed.full_description.trim()) {
+          await upsertProject({
+            ...current,
+            full_description: current.full_description || seed.full_description,
+            challenge: current.challenge || seed.challenge,
+            objectives: current.objectives || seed.objectives,
+            approach: current.approach || seed.approach,
+            solution: current.solution || seed.solution,
+            features: current.features.length > 0 ? current.features : seed.features,
+            outcomes: current.outcomes || seed.outcomes,
+            technology_stack:
+              current.technology_stack.length > 0
+                ? current.technology_stack
+                : seed.technology_stack,
+            verification_notes: current.verification_notes || seed.verification_notes,
+            completion_date: current.completion_date || seed.completion_date,
+          });
+          synced += 1;
+        }
+      }
+      setStatusMessage(
+        synced > 0
+          ? `Synced ${synced} project records from the initial 35-project catalogue.`
+          : 'All 35 initial catalogue projects are already up to date.'
+      );
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Unable to sync initial catalogue.');
+    } finally {
+      setSyncingCatalogue(false);
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -172,7 +230,6 @@ export function AdminProjectsPage() {
       github_url: editing.github_url?.trim() || null,
     };
 
-    // Require explicit verification confirmation before publishing an unverified draft
     if (prepared.is_published && prepared.verification_status === 'needs_verification') {
       setVerifyConfirmProject(prepared);
       setVerifyChecked(false);
@@ -249,31 +306,54 @@ export function AdminProjectsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="font-mono text-xs text-[#FFC766]">Content Management</p>
-          <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
+          <p className="font-mono text-xs text-accent">Content Management</p>
+          <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
             Projects Catalogue ({data.projects.length})
           </h1>
-          <p className="mt-1 text-xs text-[#A9B8CC]">
+          <p className="mt-1 text-xs text-muted">
             Unverified drafts remain hidden from public pages until you confirm accuracy and publish.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => openEditor(createEmptyProject(data.projects.length + 1))}
-          className="inline-flex items-center gap-2 bg-[#FFA619] px-5 py-2.5 text-xs font-semibold text-[#040F1C] hover:bg-[#FFC766]"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>New Project</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {missingOrSparseCount > 0 ? (
+            <button
+              type="button"
+              disabled={syncingCatalogue}
+              onClick={() => void handleSyncInitialCatalogue()}
+              className="inline-flex items-center gap-2 border border-[#FFA619]/60 bg-surface px-4 py-2.5 text-xs font-semibold text-accent hover:bg-[#FFA619] hover:text-[#040F1C] disabled:opacity-60"
+            >
+              <DatabaseBackup className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {syncingCatalogue
+                  ? 'Syncing Catalogue...'
+                  : `Sync Initial Details (${missingOrSparseCount})`}
+              </span>
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => openEditor(createEmptyProject(data.projects.length + 1))}
+            className="inline-flex items-center gap-2 bg-[#FFA619] px-5 py-2.5 text-xs font-semibold text-[#040F1C] hover:bg-[#FFC766]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>New Project</span>
+          </button>
+        </div>
       </div>
+
+      {statusMessage && !editing ? (
+        <div className="border border-[#FFA619]/40 bg-surface-alt px-4 py-3 text-xs text-accent">
+          {statusMessage}
+        </div>
+      ) : null}
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A9B8CC]"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             aria-hidden="true"
           />
           <input
@@ -281,7 +361,7 @@ export function AdminProjectsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects by title, category, or status..."
-            className="w-full border border-white/15 bg-[#061425] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/35 focus:border-[#FFA619]"
+            className="w-full border border-line-strong bg-surface py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
           />
         </div>
 
@@ -300,8 +380,8 @@ export function AdminProjectsPage() {
             className={cn(
               'px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors',
               filterMode === val
-                ? 'border border-[#FFA619]/60 bg-[#07294D] text-[#FFC766]'
-                : 'border border-white/10 bg-[#061425] text-[#A9B8CC] hover:text-white'
+                ? 'border border-[#FFA619]/60 bg-active-bg text-accent'
+                : 'border border-line bg-surface text-muted hover:text-ink'
             )}
           >
             {label}
@@ -313,14 +393,14 @@ export function AdminProjectsPage() {
       {editing ? (
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="space-y-6 border border-[#FFA619]/35 bg-[#061425] p-6 sm:p-8"
+          className="space-y-6 border border-[#FFA619]/45 bg-surface p-6 sm:p-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
             <div>
-              <h2 className="font-editorial text-2xl font-semibold text-white">
+              <h2 className="font-editorial text-2xl font-semibold text-ink">
                 {editing.title || 'New Project Record'}
               </h2>
-              <p className="text-xs text-[#A9B8CC]">
+              <p className="text-xs text-muted">
                 Verification: {editing.verification_status.replace('_', ' ')}
               </p>
             </div>
@@ -329,7 +409,7 @@ export function AdminProjectsPage() {
                 <Link
                   to={`/projects/${editing.slug}?preview=1`}
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 border border-white/20 px-3.5 py-2 text-xs text-white hover:border-[#FFA619]"
+                  className="inline-flex items-center gap-1.5 border border-line-strong px-3.5 py-2 text-xs text-ink hover:border-[#FFA619]"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Preview</span>
@@ -339,7 +419,7 @@ export function AdminProjectsPage() {
                 type="button"
                 onClick={() => setEditing(null)}
                 aria-label="Close editor"
-                className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[#A9B8CC] hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center border border-line-strong text-muted hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -347,14 +427,14 @@ export function AdminProjectsPage() {
           </div>
 
           {editing.verification_notes ? (
-            <div className="border border-[#FFA619]/30 bg-[#071A2F] px-4 py-3 text-xs text-[#FFC766]">
+            <div className="border border-[#FFA619]/35 bg-surface-alt px-4 py-3 text-xs text-accent">
               Verification note: {editing.verification_notes}
             </div>
           ) : null}
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Project Title *</label>
+              <label className="block text-xs text-muted">Project Title *</label>
               <input
                 type="text"
                 required
@@ -366,28 +446,28 @@ export function AdminProjectsPage() {
                     slug: editing.slug || slugify(e.target.value),
                   })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-[#A9B8CC]">URL Slug</label>
+              <label className="block text-xs text-muted">URL Slug</label>
               <input
                 type="text"
                 value={editing.slug}
                 onChange={(e) => setEditing({ ...editing, slug: slugify(e.target.value) })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 font-mono text-xs text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 font-mono text-xs text-ink"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Category</label>
+              <label className="block text-xs text-muted">Category</label>
               <select
                 value={editing.category}
                 onChange={(e) =>
                   setEditing({ ...editing, category: e.target.value as ProjectCategory })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -398,13 +478,13 @@ export function AdminProjectsPage() {
             </div>
 
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Status</label>
+              <label className="block text-xs text-muted">Status</label>
               <select
                 value={editing.status}
                 onChange={(e) =>
                   setEditing({ ...editing, status: e.target.value as ProjectStatus })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               >
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -415,7 +495,7 @@ export function AdminProjectsPage() {
             </div>
 
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Contribution Type</label>
+              <label className="block text-xs text-muted">Contribution Type</label>
               <select
                 value={editing.contribution_type}
                 onChange={(e) =>
@@ -424,7 +504,7 @@ export function AdminProjectsPage() {
                     contribution_type: e.target.value as ContributionType,
                   })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               >
                 {CONTRIBUTIONS.map((c) => (
                   <option key={c} value={c}>
@@ -435,7 +515,7 @@ export function AdminProjectsPage() {
             </div>
 
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Verification Status</label>
+              <label className="block text-xs text-muted">Verification Status</label>
               <select
                 value={editing.verification_status}
                 onChange={(e) =>
@@ -444,7 +524,7 @@ export function AdminProjectsPage() {
                     verification_status: e.target.value as VerificationStatus,
                   })
                 }
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               >
                 <option value="needs_verification">Needs verification</option>
                 <option value="verified">Verified</option>
@@ -454,79 +534,79 @@ export function AdminProjectsPage() {
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Role &amp; Responsibilities</label>
+            <label className="block text-xs text-muted">Role &amp; Responsibilities</label>
             <input
               type="text"
               value={editing.role_description}
               onChange={(e) => setEditing({ ...editing, role_description: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Short Description</label>
+            <label className="block text-xs text-muted">Short Description</label>
             <textarea
               rows={2}
               value={editing.short_description}
               onChange={(e) => setEditing({ ...editing, short_description: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Full Overview</label>
+              <label className="block text-xs text-muted">Full Overview</label>
               <textarea
                 rows={4}
                 value={editing.full_description}
                 onChange={(e) => setEditing({ ...editing, full_description: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Problem / Challenge</label>
+              <label className="block text-xs text-muted">Problem / Challenge</label>
               <textarea
                 rows={4}
                 value={editing.challenge}
                 onChange={(e) => setEditing({ ...editing, challenge: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Approach &amp; Architecture</label>
+              <label className="block text-xs text-muted">Approach &amp; Architecture</label>
               <textarea
                 rows={3}
                 value={editing.approach}
                 onChange={(e) => setEditing({ ...editing, approach: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Solution / Outcomes</label>
+              <label className="block text-xs text-muted">Solution / Outcomes</label>
               <textarea
                 rows={3}
                 value={editing.outcomes}
                 onChange={(e) => setEditing({ ...editing, outcomes: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">
+              <label className="block text-xs text-muted">
                 Features &amp; Capabilities (one per line)
               </label>
               <textarea
                 rows={4}
                 value={featuresInput}
                 onChange={(e) => setFeaturesInput(e.target.value)}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
               />
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-xs text-[#A9B8CC]">
+                <label className="block text-xs text-muted">
                   Technology Stack (comma-separated)
                 </label>
                 <input
@@ -534,46 +614,46 @@ export function AdminProjectsPage() {
                   value={techInput}
                   onChange={(e) => setTechInput(e.target.value)}
                   placeholder="React, TypeScript, Supabase, PostgreSQL"
-                  className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+                  className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs text-[#A9B8CC]">Live URL (https://...)</label>
+                  <label className="block text-xs text-muted">Live URL (https://...)</label>
                   <input
                     type="url"
                     value={editing.live_url || ''}
                     onChange={(e) => setEditing({ ...editing, live_url: e.target.value || null })}
-                    className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2 text-xs text-white"
+                    className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2 text-xs text-ink"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#A9B8CC]">GitHub URL (if public)</label>
+                  <label className="block text-xs text-muted">GitHub URL (if public)</label>
                   <input
                     type="url"
                     value={editing.github_url || ''}
                     onChange={(e) =>
                       setEditing({ ...editing, github_url: e.target.value || null })
                     }
-                    className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2 text-xs text-white"
+                    className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2 text-xs text-ink"
                   />
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs text-[#A9B8CC]">Display Order</label>
+                  <label className="block text-xs text-muted">Display Order</label>
                   <input
                     type="number"
                     value={editing.display_order}
                     onChange={(e) =>
                       setEditing({ ...editing, display_order: Number(e.target.value) || 0 })
                     }
-                    className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2 font-mono text-xs text-white"
+                    className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2 font-mono text-xs text-ink"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#A9B8CC]">Cover Image Upload</label>
-                  <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-white/25 bg-[#040F1C] px-3 py-2 text-xs text-[#FFC766] hover:border-[#FFA619]">
+                  <label className="block text-xs text-muted">Cover Image Upload</label>
+                  <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-line-strong bg-canvas px-3 py-2 text-xs text-accent hover:border-[#FFA619]">
                     <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{uploading ? 'Uploading...' : 'Upload Image'}</span>
                     <input
@@ -588,8 +668,8 @@ export function AdminProjectsPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-5">
-            <label className="inline-flex items-center gap-2 text-xs text-white">
+          <div className="flex flex-wrap items-center gap-6 border-t border-line pt-5">
+            <label className="inline-flex items-center gap-2 text-xs text-ink">
               <input
                 type="checkbox"
                 checked={editing.is_published}
@@ -598,7 +678,7 @@ export function AdminProjectsPage() {
               />
               <span>Publish to public portfolio</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-xs text-white">
+            <label className="inline-flex items-center gap-2 text-xs text-ink">
               <input
                 type="checkbox"
                 checked={editing.is_featured}
@@ -609,7 +689,7 @@ export function AdminProjectsPage() {
             </label>
           </div>
 
-          {statusMessage ? <p className="text-xs text-[#FFC766]">{statusMessage}</p> : null}
+          {statusMessage ? <p className="text-xs text-accent">{statusMessage}</p> : null}
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <button
@@ -626,7 +706,7 @@ export function AdminProjectsPage() {
                 await deleteProject(editing.id);
                 setEditing(null);
               }}
-              className="inline-flex items-center gap-1.5 text-xs text-red-300 hover:text-red-200"
+              className="inline-flex items-center gap-1.5 text-xs text-red-600 hover:text-red-500 dark:text-red-300 dark:hover:text-red-200"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Delete Project</span>
@@ -636,9 +716,9 @@ export function AdminProjectsPage() {
       ) : null}
 
       {/* Projects Table */}
-      <div className="overflow-x-auto border border-white/10 bg-[#061425]">
+      <div className="overflow-x-auto border border-line bg-surface">
         <table className="w-full min-w-[780px] text-left text-sm">
-          <thead className="border-b border-white/10 bg-[#030B15] font-mono text-[11px] text-[#A9B8CC]">
+          <thead className="border-b border-line bg-chrome font-mono text-[11px] text-muted">
             <tr>
               <th className="px-4 py-3">#</th>
               <th className="px-4 py-3">Project</th>
@@ -648,26 +728,26 @@ export function AdminProjectsPage() {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/8">
+          <tbody className="divide-y divide-line">
             {filtered.map((proj) => (
-              <tr key={proj.id} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3.5 font-mono text-xs tabular-nums text-[#A9B8CC]">
+              <tr key={proj.id} className="hover:bg-surface-alt/70">
+                <td className="px-4 py-3.5 font-mono text-xs tabular-nums text-muted">
                   {proj.display_order}
                 </td>
                 <td className="px-4 py-3.5">
-                  <p className="font-medium text-white">{proj.title}</p>
-                  <p className="text-xs text-[#A9B8CC]">{proj.contribution_type}</p>
+                  <p className="font-medium text-ink">{proj.title}</p>
+                  <p className="text-xs text-muted">{proj.contribution_type}</p>
                 </td>
-                <td className="px-4 py-3.5 text-xs text-[#A9B8CC]">
-                  <p className="text-white/90">{proj.category}</p>
+                <td className="px-4 py-3.5 text-xs text-muted">
+                  <p className="text-ink-soft">{proj.category}</p>
                   <p>{proj.status}</p>
                 </td>
                 <td className="px-4 py-3.5 font-mono text-xs">
                   <span
                     className={
                       proj.verification_status === 'needs_verification'
-                        ? 'text-[#FFC766]'
-                        : 'text-emerald-300'
+                        ? 'text-accent'
+                        : 'text-emerald-700 dark:text-emerald-300'
                     }
                   >
                     {proj.verification_status.replace('_', ' ')}
@@ -681,8 +761,8 @@ export function AdminProjectsPage() {
                       className={cn(
                         'border px-2.5 py-1 transition-colors',
                         proj.is_published
-                          ? 'border-emerald-400/40 text-emerald-300'
-                          : 'border-white/15 text-[#A9B8CC] hover:border-[#FFA619] hover:text-white'
+                          ? 'border-emerald-600/40 text-emerald-700 dark:border-emerald-400/40 dark:text-emerald-300'
+                          : 'border-line-strong text-muted hover:border-[#FFA619] hover:text-ink'
                       )}
                     >
                       {proj.is_published ? 'Published' : 'Draft'}
@@ -693,7 +773,7 @@ export function AdminProjectsPage() {
                       aria-label={proj.is_featured ? 'Unfeature project' : 'Feature project'}
                       className={cn(
                         'inline-flex items-center gap-1',
-                        proj.is_featured ? 'text-[#FFC766]' : 'text-white/30 hover:text-white/70'
+                        proj.is_featured ? 'text-[#FFA619]' : 'text-muted/45 hover:text-ink'
                       )}
                     >
                       <Star className="h-4 w-4" fill={proj.is_featured ? 'currentColor' : 'none'} />
@@ -704,7 +784,7 @@ export function AdminProjectsPage() {
                   <button
                     type="button"
                     onClick={() => openEditor(proj)}
-                    className="border border-white/15 px-3 py-1.5 text-xs text-white hover:border-[#FFA619] hover:text-[#FFC766]"
+                    className="border border-line-strong px-3 py-1.5 text-xs text-ink hover:border-[#FFA619] hover:text-accent"
                   >
                     Edit
                   </button>
@@ -722,25 +802,25 @@ export function AdminProjectsPage() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-5 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg border border-[#FFA619]/40 bg-[#061425] p-7">
-            <div className="flex items-center gap-2 text-[#FFC766]">
+          <div className="w-full max-w-lg border border-[#FFA619]/45 bg-surface p-7">
+            <div className="flex items-center gap-2 text-accent">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
               <span className="font-mono text-xs">Verification Required Before Publishing</span>
             </div>
-            <h2 className="mt-3 font-editorial text-2xl font-semibold text-white">
+            <h2 className="mt-3 font-editorial text-2xl font-semibold text-ink">
               Confirm &ldquo;{verifyConfirmProject.title}&rdquo;
             </h2>
-            <p className="mt-2 text-sm text-[#A9B8CC]">
-              This entry is currently marked <strong className="text-white">Needs verification</strong>.
+            <p className="mt-2 text-sm text-muted">
+              This entry is currently marked <strong className="text-ink">Needs verification</strong>.
               Please confirm its status ({verifyConfirmProject.status}), your contribution ({verifyConfirmProject.role_description}), and all technical details are accurate before making it public.
             </p>
             {verifyConfirmProject.verification_notes ? (
-              <p className="mt-3 border border-white/10 bg-[#040F1C] p-3 text-xs text-[#FFC766]">
+              <p className="mt-3 border border-line bg-canvas p-3 text-xs text-accent">
                 Note: {verifyConfirmProject.verification_notes}
               </p>
             ) : null}
 
-            <label className="mt-5 flex items-start gap-2.5 text-xs text-white">
+            <label className="mt-5 flex items-start gap-2.5 text-xs text-ink">
               <input
                 type="checkbox"
                 checked={verifyChecked}
@@ -756,7 +836,7 @@ export function AdminProjectsPage() {
               <button
                 type="button"
                 onClick={() => setVerifyConfirmProject(null)}
-                className="border border-white/15 px-4 py-2 text-xs text-[#A9B8CC] hover:text-white"
+                className="border border-line-strong px-4 py-2 text-xs text-muted hover:text-ink"
               >
                 Cancel
               </button>

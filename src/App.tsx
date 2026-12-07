@@ -4,6 +4,7 @@ import { PublicLayout } from './components/layout/PublicLayout';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { IntroCurtain } from './components/ui/IntroCurtain';
 import { PortfolioProvider } from './context/PortfolioContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AboutPage } from './pages/public/AboutPage';
 import { ContactPage } from './pages/public/ContactPage';
 import { ExpertisePage } from './pages/public/ExpertisePage';
@@ -53,7 +54,7 @@ const AdminSettingsPage = lazy(() =>
 
 function AdminLoadingFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#040F1C] text-xs text-[#A9B8CC]">
+    <div className="flex min-h-screen items-center justify-center bg-canvas text-xs text-muted">
       Loading workspace...
     </div>
   );
@@ -61,41 +62,43 @@ function AdminLoadingFallback() {
 
 export default function App() {
   return (
-    <PortfolioProvider>
-      <BrowserRouter>
-        <IntroCurtain />
-        <CustomCursor />
-        <Suspense fallback={<AdminLoadingFallback />}>
-          <Routes>
-            {/* Public Editorial Portfolio Routes */}
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="/ventures" element={<VenturesPage />} />
-              <Route path="/expertise" element={<ExpertisePage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
+    <ThemeProvider>
+      <PortfolioProvider>
+        <BrowserRouter>
+          <IntroCurtain />
+          <CustomCursor />
+          <Suspense fallback={<AdminLoadingFallback />}>
+            <Routes>
+              {/* Public Editorial Portfolio Routes */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/ventures" element={<VenturesPage />} />
+                <Route path="/expertise" element={<ExpertisePage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
 
-            {/* Private Admin CMS Routes */}
-            <Route path="/admin/login" element={<AdminLoginPage />} />
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardPage />} />
-              <Route path="projects" element={<AdminProjectsPage />} />
-              <Route path="ventures" element={<AdminVenturesPage />} />
-              <Route path="skills" element={<AdminSkillsPage />} />
-              <Route path="profile" element={<AdminProfilePage />} />
-              <Route path="experience" element={<AdminExperiencePage />} />
-              <Route path="education" element={<AdminEducationPage />} />
-              <Route path="gallery" element={<AdminGalleryPage />} />
-              <Route path="messages" element={<AdminMessagesPage />} />
-              <Route path="settings" element={<AdminSettingsPage />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </PortfolioProvider>
+              {/* Private Admin CMS Routes */}
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="projects" element={<AdminProjectsPage />} />
+                <Route path="ventures" element={<AdminVenturesPage />} />
+                <Route path="skills" element={<AdminSkillsPage />} />
+                <Route path="profile" element={<AdminProfilePage />} />
+                <Route path="experience" element={<AdminExperiencePage />} />
+                <Route path="education" element={<AdminEducationPage />} />
+                <Route path="gallery" element={<AdminGalleryPage />} />
+                <Route path="messages" element={<AdminMessagesPage />} />
+                <Route path="settings" element={<AdminSettingsPage />} />
+              </Route>
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </PortfolioProvider>
+    </ThemeProvider>
   );
 }

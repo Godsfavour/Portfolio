@@ -77,11 +77,11 @@ export function ExpertisePage() {
     <div className="pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <p className="font-mono text-xs text-[#FFC766]">Capabilities &amp; Craft</p>
-          <h1 className="text-display-section mt-4 max-w-3xl font-editorial font-semibold text-white">
+          <p className="font-mono text-xs text-accent">Capabilities &amp; Craft</p>
+          <h1 className="text-display-section mt-4 max-w-3xl font-editorial font-semibold text-ink">
             Technology Ecosystem
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             An interactive map of the languages, platforms, AI systems, automation frameworks, and creative disciplines I work across. Select any technology to inspect how it connects to real projects.
           </p>
         </Reveal>
@@ -90,7 +90,7 @@ export function ExpertisePage() {
         <div
           role="tablist"
           aria-label="Filter skills by category"
-          className="mt-10 flex flex-wrap items-center gap-2 border-y border-white/10 py-4"
+          className="mt-10 flex flex-wrap items-center gap-2 border-y border-line py-4"
         >
           {SKILL_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -107,8 +107,8 @@ export function ExpertisePage() {
                 className={cn(
                   'px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
                   active
-                    ? 'border border-[#FFA619]/50 bg-[#07294D] text-[#FFC766]'
-                    : 'border border-transparent text-[#A9B8CC] hover:text-white'
+                    ? 'border border-[#FFA619]/50 bg-active-bg text-accent'
+                    : 'border border-transparent text-muted hover:text-ink'
                 )}
               >
                 {category}
@@ -121,12 +121,12 @@ export function ExpertisePage() {
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">
             {groupedByCategory.map(([category, items], groupIdx) => (
-              <section key={category} className="border-b border-white/10 pb-10 last:border-b-0">
+              <section key={category} className="border-b border-line pb-10 last:border-b-0">
                 <div className="flex items-baseline justify-between">
-                  <h2 className="font-editorial text-2xl font-semibold text-white sm:text-3xl">
+                  <h2 className="font-editorial text-2xl font-semibold text-ink sm:text-3xl">
                     {category}
                   </h2>
-                  <span className="font-mono text-xs tabular-nums text-[#A9B8CC]">
+                  <span className="font-mono text-xs tabular-nums text-muted">
                     {String(groupIdx + 1).padStart(2, '0')} · {items.length}
                   </span>
                 </div>
@@ -142,22 +142,22 @@ export function ExpertisePage() {
                         className={cn(
                           'group flex flex-col items-start justify-between border p-5 text-left transition-colors duration-200',
                           isSelected
-                            ? 'border-[#FFA619]/70 bg-[#07294D]/65'
-                            : 'border-white/10 bg-[#061425] hover:border-white/25 hover:bg-[#071A2F]'
+                            ? 'border-[#FFA619]/75 bg-active-bg'
+                            : 'border-line bg-surface hover:border-line-strong hover:bg-surface-alt'
                         )}
                       >
                         <div className="flex w-full items-baseline justify-between gap-2">
-                          <span className="font-sans text-sm font-semibold text-white">
+                          <span className="font-sans text-sm font-semibold text-ink">
                             {skill.name}
                           </span>
                           {skill.proficiency_label ? (
-                            <span className="font-mono text-[11px] text-[#FFC766]">
+                            <span className="font-mono text-[11px] text-accent">
                               {skill.proficiency_label}
                             </span>
                           ) : null}
                         </div>
                         {skill.description ? (
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A9B8CC]">
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
                             {skill.description}
                           </p>
                         ) : null}
@@ -172,34 +172,34 @@ export function ExpertisePage() {
           {/* Sticky Inspector Panel */}
           <aside className="lg:col-span-5">
             {activeSkill ? (
-              <div className="sticky top-28 border border-white/12 bg-[#061425] p-8 sm:p-10">
-                <p className="font-mono text-xs text-[#FFC766]">{activeSkill.category}</p>
-                <h2 className="mt-3 font-editorial text-4xl font-semibold text-white">
+              <div className="sticky top-28 border border-line bg-surface p-8 sm:p-10">
+                <p className="font-mono text-xs text-accent">{activeSkill.category}</p>
+                <h2 className="mt-3 font-editorial text-4xl font-semibold text-ink">
                   {activeSkill.name}
                 </h2>
                 {activeSkill.proficiency_label ? (
-                  <p className="mt-2 font-mono text-xs text-white/80">
+                  <p className="mt-2 font-mono text-xs text-ink-soft">
                     Focus: {activeSkill.proficiency_label}
                   </p>
                 ) : null}
 
-                <p className="mt-5 text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+                <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                   {activeSkill.description ||
                     'Applied across web development, software engineering, and digital product workflows.'}
                 </p>
 
-                <div className="mt-8 border-t border-white/10 pt-6">
-                  <p className="font-mono text-xs text-[#A9B8CC]">
+                <div className="mt-8 border-t border-line pt-6">
+                  <p className="font-mono text-xs text-muted">
                     Connected Published Projects
                   </p>
                   {relatedPublishedProjects.length > 0 ? (
-                    <ul className="mt-4 divide-y divide-white/8">
+                    <ul className="mt-4 divide-y divide-line">
                       {relatedPublishedProjects.map((proj) => (
                         <li key={proj.id} className="py-3">
                           <Link
                             to={`/projects/${proj.slug}`}
                             data-cursor="VIEW"
-                            className="group flex items-center justify-between text-sm text-white hover:text-[#FFC766]"
+                            className="group flex items-center justify-between text-sm text-ink hover:text-accent"
                           >
                             <span>{proj.title}</span>
                             <ArrowRight
@@ -207,14 +207,14 @@ export function ExpertisePage() {
                               aria-hidden="true"
                             />
                           </Link>
-                          <p className="mt-1 text-xs text-[#A9B8CC]">
+                          <p className="mt-1 text-xs text-muted">
                             {proj.category} · {proj.status}
                           </p>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-xs leading-relaxed text-[#A9B8CC]">
+                    <p className="mt-3 text-xs leading-relaxed text-muted">
                       Used across internal builds, training curricula, or draft projects awaiting verification in the archive.
                     </p>
                   )}

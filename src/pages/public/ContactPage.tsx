@@ -59,13 +59,11 @@ export function ContactPage() {
     e.preventDefault();
     setError(null);
 
-    // Spam honeypot check
     if (honeypot.trim().length > 0) {
       setSubmitted(true);
       return;
     }
 
-    // Cooldown check (10 seconds between submissions)
     if (Date.now() - lastSubmitAt.current < 10_000) {
       setError('Please wait a few seconds before sending another enquiry.');
       return;
@@ -121,32 +119,32 @@ export function ContactPage() {
           {/* Left Editorial Contact Details */}
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="font-mono text-xs text-[#FFC766]">Contact</p>
-              <h1 className="text-display-section mt-4 font-editorial font-semibold text-white">
+              <p className="font-mono text-xs text-accent">Contact</p>
+              <h1 className="text-display-section mt-4 font-editorial font-semibold text-ink">
                 Have an idea worth building?
               </h1>
-              <p className="mt-5 text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+              <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                 Whether you are looking to build a digital product, develop a business platform, explore AI-powered solutions or collaborate on an idea, I would love to hear about it.
               </p>
 
-              <div className="mt-10 space-y-6 border-t border-white/10 pt-8">
+              <div className="mt-10 space-y-6 border-t border-line pt-8">
                 <div>
-                  <p className="font-mono text-[11px] text-[#A9B8CC]">Email</p>
+                  <p className="font-mono text-[11px] text-muted">Email</p>
                   <div className="mt-2 flex flex-wrap items-center gap-3">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="text-base font-medium text-white transition-colors hover:text-[#FFC766]"
+                      className="text-base font-medium text-ink transition-colors hover:text-accent"
                     >
                       {profile.email}
                     </a>
                     <button
                       type="button"
                       onClick={() => void handleCopyEmail()}
-                      className="inline-flex items-center gap-1.5 border border-white/15 px-3 py-1 text-xs text-[#A9B8CC] transition-colors hover:border-[#FFA619]/60 hover:text-white"
+                      className="inline-flex items-center gap-1.5 border border-line-strong px-3 py-1 text-xs text-muted transition-colors hover:border-[#FFA619]/70 hover:text-ink"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#FFC766]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -161,12 +159,12 @@ export function ContactPage() {
 
                 {whatsappDigits ? (
                   <div>
-                    <p className="font-mono text-[11px] text-[#A9B8CC]">WhatsApp</p>
+                    <p className="font-mono text-[11px] text-muted">WhatsApp</p>
                     <a
                       href={`https://wa.me/${whatsappDigits}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 text-base font-medium text-white transition-colors hover:text-[#FFC766]"
+                      className="mt-2 inline-flex items-center gap-2 text-base font-medium text-ink transition-colors hover:text-accent"
                     >
                       <span>{profile.phone}</span>
                       <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden="true" />
@@ -175,7 +173,7 @@ export function ContactPage() {
                 ) : null}
 
                 <div>
-                  <p className="font-mono text-[11px] text-[#A9B8CC]">Profiles</p>
+                  <p className="font-mono text-[11px] text-muted">Profiles</p>
                   <div className="mt-2 flex flex-wrap items-center gap-6">
                     {visibleSocials.map((link) => {
                       const safe = sanitizeExternalUrl(link.url);
@@ -186,7 +184,7 @@ export function ContactPage() {
                           href={safe}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#FFC766]"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
                         >
                           <span>{link.platform}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -197,8 +195,8 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <p className="font-mono text-[11px] text-[#A9B8CC]">Location</p>
-                  <p className="mt-1.5 text-sm text-white">{profile.location}</p>
+                  <p className="font-mono text-[11px] text-muted">Location</p>
+                  <p className="mt-1.5 text-sm text-ink">{profile.location}</p>
                 </div>
               </div>
             </Reveal>
@@ -207,20 +205,20 @@ export function ContactPage() {
           {/* Right Form Panel */}
           <div className="lg:col-span-7">
             <Reveal delay={0.08}>
-              <div className="border border-white/12 bg-[#061425] p-7 sm:p-10 lg:p-12">
+              <div className="border border-line bg-surface p-7 sm:p-10 lg:p-12">
                 {submitted ? (
                   <div className="py-10">
-                    <p className="font-mono text-xs text-[#FFC766]">Message Received</p>
-                    <h2 className="mt-3 font-editorial text-3xl font-semibold text-white">
+                    <p className="font-mono text-xs text-accent">Message Received</p>
+                    <h2 className="mt-3 font-editorial text-3xl font-semibold text-ink">
                       Thank you for reaching out.
                     </h2>
-                    <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#A9B8CC]">
+                    <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
                       Your enquiry has been recorded. I review messages directly and will follow up using the email address you provided.
                     </p>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-8 border border-white/20 px-5 py-2.5 text-xs font-medium text-white hover:border-[#FFA619] hover:text-[#FFC766]"
+                      className="mt-8 border border-line-strong px-5 py-2.5 text-xs font-medium text-ink hover:border-[#FFA619] hover:text-accent"
                     >
                       Send another message
                     </button>
@@ -245,7 +243,7 @@ export function ContactPage() {
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="block text-xs font-medium text-[#A9B8CC]"
+                          className="block text-xs font-medium text-muted"
                         >
                           Full Name
                         </label>
@@ -257,14 +255,14 @@ export function ContactPage() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your name"
-                          className="mt-2 w-full border border-white/14 bg-[#040F1C] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FFA619]"
+                          className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="block text-xs font-medium text-[#A9B8CC]"
+                          className="block text-xs font-medium text-muted"
                         >
                           Email Address
                         </label>
@@ -276,7 +274,7 @@ export function ContactPage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="mt-2 w-full border border-white/14 bg-[#040F1C] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FFA619]"
+                          className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                         />
                       </div>
                     </div>
@@ -285,7 +283,7 @@ export function ContactPage() {
                       <div>
                         <label
                           htmlFor="contact-category"
-                          className="block text-xs font-medium text-[#A9B8CC]"
+                          className="block text-xs font-medium text-muted"
                         >
                           Enquiry Category
                         </label>
@@ -293,7 +291,7 @@ export function ContactPage() {
                           id="contact-category"
                           value={enquiryCategory}
                           onChange={(e) => setEnquiryCategory(e.target.value)}
-                          className="mt-2 w-full border border-white/14 bg-[#040F1C] px-4 py-3 text-sm text-white focus:border-[#FFA619]"
+                          className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-[#FFA619]"
                         >
                           {ENQUIRY_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -306,7 +304,7 @@ export function ContactPage() {
                       <div>
                         <label
                           htmlFor="contact-subject"
-                          className="block text-xs font-medium text-[#A9B8CC]"
+                          className="block text-xs font-medium text-muted"
                         >
                           Subject
                         </label>
@@ -318,7 +316,7 @@ export function ContactPage() {
                           value={subject}
                           onChange={(e) => setSubject(e.target.value)}
                           placeholder="Brief topic or project title"
-                          className="mt-2 w-full border border-white/14 bg-[#040F1C] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FFA619]"
+                          className="mt-2 w-full border border-line-strong bg-canvas px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                         />
                       </div>
                     </div>
@@ -326,7 +324,7 @@ export function ContactPage() {
                     <div>
                       <label
                         htmlFor="contact-message"
-                        className="block text-xs font-medium text-[#A9B8CC]"
+                        className="block text-xs font-medium text-muted"
                       >
                         Message
                       </label>
@@ -338,14 +336,14 @@ export function ContactPage() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Tell me about what you are building, your goals, timeline, or how we might collaborate..."
-                        className="mt-2 w-full resize-y border border-white/14 bg-[#040F1C] px-4 py-3 text-sm leading-relaxed text-white placeholder:text-white/30 focus:border-[#FFA619]"
+                        className="mt-2 w-full resize-y border border-line-strong bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-muted/60 focus:border-[#FFA619]"
                       />
                     </div>
 
                     {error ? (
                       <div
                         role="alert"
-                        className="border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200"
+                        className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-200"
                       >
                         {error}
                       </div>

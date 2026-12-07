@@ -10,11 +10,11 @@ export function NotFoundPage() {
 
   return (
     <div className="mx-auto flex min-h-[75vh] max-w-[1360px] flex-col justify-center px-5 pt-28 pb-20 sm:px-8 lg:px-12">
-      <p className="font-mono text-xs text-[#FFC766]">404 · Page Not Found</p>
-      <h1 className="text-display-section mt-4 max-w-2xl font-editorial font-semibold text-white">
+      <p className="font-mono text-xs text-accent">404 · Page Not Found</p>
+      <h1 className="text-display-section mt-4 max-w-2xl font-editorial font-semibold text-ink">
         This page has moved or does not exist.
       </h1>
-      <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#A9B8CC]">
+      <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
         Return to the portfolio homepage or browse the verified project archive.
       </p>
       <div className="mt-8 flex flex-wrap gap-4">
@@ -27,7 +27,7 @@ export function NotFoundPage() {
         </Link>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm font-medium text-white hover:border-[#FFA619] hover:text-[#FFC766]"
+          className="inline-flex items-center gap-2 border border-line-strong px-6 py-3 text-sm font-medium text-ink hover:border-[#FFA619] hover:text-accent"
         >
           <span>Explore Projects</span>
         </Link>

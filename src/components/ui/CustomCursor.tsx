@@ -81,14 +81,14 @@ export function CustomCursor() {
         ref={ringRef}
         className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-out ${
           label
-            ? 'h-16 w-16 border-[#FFA619]/80 bg-[#040F1C]/85 backdrop-blur-sm'
+            ? 'h-16 w-16 border-[#FFA619]/80 bg-canvas/90 backdrop-blur-sm'
             : hoverInteractive
-              ? 'h-10 w-10 border-[#FFA619]/70 bg-[#FFA619]/8'
-              : 'h-7 w-7 border-white/25 bg-transparent'
+              ? 'h-10 w-10 border-[#FFA619]/75 bg-[#FFA619]/10'
+              : 'h-7 w-7 border-ink/25 bg-transparent'
         }`}
       >
         {label ? (
-          <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-[#FFC766]">
+          <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-accent">
             {label}
           </span>
         ) : null}

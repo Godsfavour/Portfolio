@@ -2,12 +2,14 @@ import { RefreshCw } from 'lucide-react';
 import React, { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useTheme } from '../../context/ThemeContext';
 import { Navbar } from '../navigation/Navbar';
 import { Footer } from './Footer';
 
 export function PublicLayout() {
   const { pathname } = useLocation();
   const { dataSource, outageMessage, retryFetch } = usePortfolio();
+  const { theme } = useTheme();
   const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export function PublicLayout() {
   return (
     <div
       onPointerMove={handlePointerMove}
-      className="relative min-h-screen bg-[#040F1C] text-white"
+      className="relative min-h-screen bg-canvas text-ink transition-colors duration-200"
     >
       {/* Subtle film grain overlay */}
       <div
@@ -31,14 +33,16 @@ export function PublicLayout() {
         className="editorial-grain pointer-events-none fixed inset-0 z-10"
       />
 
-      {/* Lightweight desktop radial spotlight */}
+      {/* Lightweight desktop radial spotlight tuned per theme */}
       <div
         ref={spotlightRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 hidden opacity-70 lg:block"
         style={{
           background:
-            'radial-gradient(620px circle at var(--mx, 50%) var(--my, 20%), rgba(15, 59, 107, 0.24), rgba(255, 166, 25, 0.03) 38%, transparent 72%)',
+            theme === 'dark'
+              ? 'radial-gradient(620px circle at var(--mx, 50%) var(--my, 20%), rgba(15, 59, 107, 0.24), rgba(255, 166, 25, 0.03) 38%, transparent 72%)'
+              : 'radial-gradient(620px circle at var(--mx, 50%) var(--my, 20%), rgba(7, 41, 77, 0.06), rgba(255, 166, 25, 0.05) 38%, transparent 72%)',
         }}
       />
 
@@ -48,7 +52,7 @@ export function PublicLayout() {
       {dataSource === 'fallback-outage' ? (
         <div
           role="status"
-          className="relative z-30 border-b border-[#FFA619]/30 bg-[#071A2F] px-5 pt-20 pb-3 text-xs text-[#FFC766] sm:px-8 lg:pt-24"
+          className="relative z-30 border-b border-[#FFA619]/35 bg-surface-alt px-5 pt-20 pb-3 text-xs text-accent sm:px-8 lg:pt-24"
         >
           <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3">
             <p>
@@ -58,7 +62,7 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={() => void retryFetch()}
-              className="inline-flex items-center gap-1.5 border border-[#FFA619]/50 px-3 py-1 text-xs font-medium text-white hover:bg-[#FFA619]/20"
+              className="inline-flex items-center gap-1.5 border border-[#FFA619]/50 px-3 py-1 text-xs font-medium text-ink hover:bg-[#FFA619]/20"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Retry</span>

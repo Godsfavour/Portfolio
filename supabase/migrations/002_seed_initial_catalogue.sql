@@ -116,5 +116,44 @@ on conflict (id) do nothing;
 
 insert into public.currently_building (id, title, description, status, related_project_id, related_venture_id, is_visible)
 values
-  ('cb-regflow', 'REGFLOW', 'Building a multi-tenant registration and loan application SaaS platform with tenant isolation, digital signatures, review queues, and printable A4 agreements.', 'In development', 'proj-01-regflow', 'ven-01-faiiya', true)
+  ('cb-regflow', 'REGFLOW', 'Building a multi-tenant registration and loan application SaaS platform with tenant isolation, digital signatures, review queues, and printable A4 agreements.', 'In development', 'proj-01-regflow', 'ven-01-faiiya', true),
+  ('cb-sewit', 'Sewit NG Ventures', 'Advancing fashion-tech venture positioning, product architecture, and partnership groundwork connecting customers with designers and tailors.', 'Product Strategy', 'proj-35-sewit-spec', 'ven-02-sewit', true)
+on conflict (id) do nothing;
+
+insert into public.skills (
+  id, name, category, description, proficiency_label,
+  related_project_slugs, display_order, is_visible
+)
+values
+  ('sk-html', 'HTML', 'Frontend', 'Semantic document architecture and accessible markup.', null, '["interactive-ai-python-insights-timeline", "event-registration-qr-badge-dp-generator"]'::jsonb, 1, true),
+  ('sk-css', 'CSS', 'Frontend', 'Responsive editorial layout systems and fluid typography.', null, '["interactive-ai-python-insights-timeline"]'::jsonb, 2, true),
+  ('sk-js', 'JavaScript', 'Frontend', 'Interactive browser logic, client APIs, and DOM engineering.', null, '["yasmine-artistry-booking-system"]'::jsonb, 3, true),
+  ('sk-ts', 'TypeScript', 'Frontend', 'Type-safe application architecture for scalable SaaS products.', null, '["regflow"]'::jsonb, 4, true),
+  ('sk-react', 'React', 'Frontend', 'Component-driven single-page web applications and admin portals.', null, '["regflow"]'::jsonb, 5, true),
+  ('sk-node', 'Node.js', 'Backend', 'Server-side JavaScript services and background automation workers.', null, '["yt-bulk-uploader"]'::jsonb, 6, true),
+  ('sk-python', 'Python', 'Backend', 'Backend scripting, PDF batch processing, and web services.', null, '["vow-tv-academy-certificate-portal"]'::jsonb, 7, true),
+  ('sk-flask', 'Flask', 'Backend', 'Lightweight Python web applications and document processing portals.', null, '["vow-tv-academy-certificate-portal"]'::jsonb, 8, true),
+  ('sk-php', 'PHP', 'Backend', 'Custom WordPress plugin development and server-side integrations.', null, '["yasmine-artistry-booking-system", "faiiya-pay"]'::jsonb, 9, true),
+  ('sk-wp', 'WordPress', 'CMS and E-commerce', 'Custom plugins, booking systems, and business web platforms.', null, '["yasmine-artistry-booking-system", "ai-business-plan-generator"]'::jsonb, 10, true),
+  ('sk-woo', 'WooCommerce', 'CMS and E-commerce', 'Online retail storefronts, checkout flows, and wallet extensions.', null, '["vesterlyn-fashion", "faiiya-pay"]'::jsonb, 11, true),
+  ('sk-elementor', 'Elementor', 'CMS and E-commerce', 'Custom editorial landing pages and brand websites.', null, '["yasmine-artistry-website"]'::jsonb, 12, true),
+  ('sk-pg', 'PostgreSQL', 'Database and Storage', 'Relational schema design, multi-tenant isolation, and row-level security.', null, '["regflow"]'::jsonb, 13, true),
+  ('sk-supabase', 'Supabase', 'Database and Storage', 'Postgres databases, authentication, storage buckets, and real-time client apps.', null, '["regflow", "vesterlyn-project-progress-portal"]'::jsonb, 14, true),
+  ('sk-firebase', 'Firebase / Firestore', 'Database and Storage', 'Document-oriented data modelling and cloud product architectures.', null, '["faiiya-pledge"]'::jsonb, 15, true),
+  ('sk-ai-api', 'AI API Integration', 'AI and Intelligent Systems', 'Connecting LLMs like Anthropic API into practical business workflows.', null, '["n8n-gmail-ai-draft-agent", "ai-business-plan-generator"]'::jsonb, 16, true),
+  ('sk-llm-apps', 'LLM-Powered Applications', 'AI and Intelligent Systems', 'Human-in-the-loop drafting tools and structured document generation.', null, '["n8n-gmail-ai-draft-agent"]'::jsonb, 17, true),
+  ('sk-ai-dev', 'AI-Assisted Development', 'AI and Intelligent Systems', 'Accelerating product prototyping, architecture, and training workflows.', null, '["ai-website-development-masterclass"]'::jsonb, 18, true),
+  ('sk-ai-biz', 'AI-Powered Business Tools', 'AI and Intelligent Systems', 'Applying generative AI to customer support, planning, and operations.', null, '["whatsapp-business-ai-customer-support-training"]'::jsonb, 19, true),
+  ('sk-n8n', 'n8n', 'Automation', 'Visual workflow orchestration connecting email, AI models, and business tools.', null, '["n8n-gmail-ai-draft-agent"]'::jsonb, 20, true),
+  ('sk-gas', 'Google Apps Script', 'Automation', 'Automated event registration, PDF badge rendering, and email workflows.', null, '["event-registration-qr-badge-dp-generator"]'::jsonb, 21, true),
+  ('sk-api', 'API Integrations', 'Automation', 'Payment gateways (Paystack, Monnify), notifications (OneSignal), and messaging.', null, '["yasmine-artistry-booking-system", "vesterlyn-project-progress-portal"]'::jsonb, 22, true),
+  ('sk-workflow', 'Workflow Automation', 'Automation', 'Replacing repetitive manual processes with reliable software pipelines.', null, '["event-registration-qr-badge-dp-generator", "n8n-gmail-ai-draft-agent"]'::jsonb, 23, true),
+  ('sk-github', 'GitHub', 'Deployment and Infrastructure', 'Version control, repository architecture, and CI/CD workflows.', null, '["regflow"]'::jsonb, 24, true),
+  ('sk-vercel', 'Vercel', 'Deployment and Infrastructure', 'Preview environments and frontend application deployment.', null, '["regflow"]'::jsonb, 25, true),
+  ('sk-cpanel', 'cPanel', 'Deployment and Infrastructure', 'Static SPA production hosting, Apache routing, and domain SSL setup.', null, '[]'::jsonb, 26, true),
+  ('sk-uiux', 'UI/UX Design', 'Design and Creative', 'Product interfaces, workflow mapping, and digital brand experiences.', null, '["regflow", "ebumeck-enterprises"]'::jsonb, 27, true),
+  ('sk-graphic', 'Graphic Design', 'Design and Creative', 'Event identity systems, promotional visuals, and editorial carousels.', null, '["1000-psalms-7-0-event-materials", "ai-and-the-future-of-work-carousel"]'::jsonb, 28, true),
+  ('sk-video', 'Video Editing', 'Design and Creative', 'Short-form narrative production and AI-assisted video workflows.', null, '["the-faiiya-effect"]'::jsonb, 29, true),
+  ('sk-content', 'Digital Content Creation', 'Design and Creative', 'Educational training materials, pitch decks, and digital campaigns.', null, '["digital-products-seminar", "sewit-ng-investor-pitch-deck"]'::jsonb, 30, true),
+  ('sk-figma', 'Figma', 'Design and Creative', 'Interface wireframing, design systems, and collaborative product prototypes.', null, '["regflow"]'::jsonb, 31, true)
 on conflict (id) do nothing;

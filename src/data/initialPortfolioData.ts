@@ -1471,6 +1471,7 @@ const initialSkills: Skill[] = [
   { id: 'sk-graphic', name: 'Graphic Design', category: 'Design and Creative', description: 'Event identity systems, promotional visuals, and editorial carousels.', proficiency_label: null, related_project_slugs: ['1000-psalms-7-0-event-materials', 'ai-and-the-future-of-work-carousel'], display_order: 28, is_visible: true },
   { id: 'sk-video', name: 'Video Editing', category: 'Design and Creative', description: 'Short-form narrative production and AI-assisted video workflows.', proficiency_label: null, related_project_slugs: ['the-faiiya-effect'], display_order: 29, is_visible: true },
   { id: 'sk-content', name: 'Digital Content Creation', category: 'Design and Creative', description: 'Educational training materials, pitch decks, and digital campaigns.', proficiency_label: null, related_project_slugs: ['digital-products-seminar', 'sewit-ng-investor-pitch-deck'], display_order: 30, is_visible: true },
+  { id: 'sk-figma', name: 'Figma', category: 'Design and Creative', description: 'Interface wireframing, design systems, and collaborative product prototypes.', proficiency_label: null, related_project_slugs: ['regflow'], display_order: 31, is_visible: true },
 ];
 
 export const INITIAL_PORTFOLIO_DATA: PortfolioDataState = {

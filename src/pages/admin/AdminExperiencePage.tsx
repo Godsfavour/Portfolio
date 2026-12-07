@@ -45,63 +45,63 @@ export function AdminExperiencePage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-white/10 pb-6">
-        <p className="font-mono text-xs text-[#FFC766]">Career Timeline</p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
+      <div className="border-b border-line pb-6">
+        <p className="font-mono text-xs text-accent">Career Timeline</p>
+        <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
           Work Experience ({data.experiences.length})
         </h1>
-        <p className="mt-1 text-xs text-[#A9B8CC]">
+        <p className="mt-1 text-xs text-muted">
           Add verified roles and dates. No synthetic work history is pre-populated.
         </p>
       </div>
 
       <form
         onSubmit={(e) => void handleAdd(e)}
-        className="grid gap-4 border border-white/12 bg-[#061425] p-6 sm:grid-cols-2"
+        className="grid gap-4 border border-line bg-surface p-6 sm:grid-cols-2"
       >
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Organisation *</label>
+          <label className="block text-xs text-muted">Organisation *</label>
           <input
             type="text"
             required
             value={organisation}
             onChange={(e) => setOrganisation(e.target.value)}
             placeholder="e.g., Faiiya Tech Solutions"
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Role / Title *</label>
+          <label className="block text-xs text-muted">Role / Title *</label>
           <input
             type="text"
             required
             value={role}
             onChange={(e) => setRole(e.target.value)}
             placeholder="e.g., Founder & CEO"
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">Start Date</label>
+          <label className="block text-xs text-muted">Start Date</label>
           <input
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#A9B8CC]">End Date</label>
+          <label className="block text-xs text-muted">End Date</label>
           <input
             type="date"
             disabled={isCurrent}
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-xs text-white disabled:opacity-40"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-xs text-ink disabled:opacity-40"
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="inline-flex items-center gap-2 text-xs text-white">
+          <label className="inline-flex items-center gap-2 text-xs text-ink">
             <input
               type="checkbox"
               checked={isCurrent}
@@ -112,12 +112,12 @@ export function AdminExperiencePage() {
           </label>
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs text-[#A9B8CC]">Description</label>
+          <label className="block text-xs text-muted">Description</label>
           <textarea
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+            className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
         <div className="sm:col-span-2">
@@ -132,23 +132,23 @@ export function AdminExperiencePage() {
       </form>
 
       {data.experiences.length === 0 ? (
-        <p className="border border-white/10 bg-[#061425] p-6 text-xs text-[#A9B8CC]">
+        <p className="border border-line bg-surface p-6 text-xs text-muted">
           No experience records added yet.
         </p>
       ) : (
-        <div className="divide-y divide-white/10 border border-white/10 bg-[#061425]">
+        <div className="divide-y divide-line border border-line bg-surface">
           {data.experiences.map((exp) => (
             <div key={exp.id} className="flex flex-wrap items-start justify-between gap-4 p-5">
               <div>
-                <p className="font-medium text-white">
+                <p className="font-medium text-ink">
                   {exp.role} · {exp.organisation}
                 </p>
-                <p className="mt-1 font-mono text-xs text-[#FFC766]">
+                <p className="mt-1 font-mono text-xs text-accent">
                   {formatDisplayDate(exp.start_date) || 'Undated'} —{' '}
                   {exp.is_current ? 'Present' : formatDisplayDate(exp.end_date) || 'Undated'}
                 </p>
                 {exp.description ? (
-                  <p className="mt-2 max-w-2xl text-xs text-[#A9B8CC]">{exp.description}</p>
+                  <p className="mt-2 max-w-2xl text-xs text-muted">{exp.description}</p>
                 ) : null}
               </div>
               <div className="flex items-center gap-3 text-xs">
@@ -157,7 +157,7 @@ export function AdminExperiencePage() {
                   onClick={() =>
                     void upsertExperience({ ...exp, is_published: !exp.is_published })
                   }
-                  className="border border-white/15 px-3 py-1 text-[#A9B8CC] hover:text-white"
+                  className="border border-line-strong px-3 py-1 text-muted hover:text-ink"
                 >
                   {exp.is_published ? 'Published' : 'Draft'}
                 </button>
@@ -165,7 +165,7 @@ export function AdminExperiencePage() {
                   type="button"
                   onClick={() => void deleteExperience(exp.id)}
                   aria-label="Delete experience"
-                  className="text-red-300 hover:text-red-200"
+                  className="text-red-600 hover:text-red-500 dark:text-red-300 dark:hover:text-red-200"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

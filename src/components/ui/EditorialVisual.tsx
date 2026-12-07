@@ -268,7 +268,7 @@ export function VentureMonogram({
         alt={`${name} mark`}
         referrerPolicy="no-referrer"
         onError={() => setErr(true)}
-        className="h-12 w-12 object-contain border border-white/10 bg-[#040F1C] p-1.5"
+        className="h-12 w-12 object-contain border border-line bg-surface p-1.5"
       />
     );
   }
@@ -279,7 +279,7 @@ export function VentureMonogram({
     .join('');
 
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#FFA619]/35 bg-[#07294D]/45 font-editorial text-xl font-semibold text-[#FFC766]">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#FFA619]/40 bg-[#07294D] font-editorial text-xl font-semibold text-[#FFC766]">
       {initials}
     </div>
   );

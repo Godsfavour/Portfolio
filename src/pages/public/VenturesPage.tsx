@@ -28,11 +28,11 @@ export function VenturesPage() {
     <div className="pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <p className="font-mono text-xs text-[#FFC766]">Entrepreneurial Journey</p>
-          <h1 className="text-display-section mt-4 max-w-3xl font-editorial font-semibold text-white">
+          <p className="font-mono text-xs text-accent">Entrepreneurial Journey</p>
+          <h1 className="text-display-section mt-4 max-w-3xl font-editorial font-semibold text-ink">
             Ventures &amp; Product Initiatives
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#A9B8CC] sm:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             My work extends beyond individual client projects into building technology companies, marketplace platforms, and product ventures that address practical problems across Africa and beyond.
           </p>
         </Reveal>
@@ -48,23 +48,23 @@ export function VenturesPage() {
 
             return (
               <Reveal key={venture.id}>
-                <article className="border border-white/10 bg-[#061425] p-8 sm:p-10 lg:p-12">
+                <article className="border border-line bg-surface p-8 sm:p-10 lg:p-12">
                   <div className="grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-7">
                       <div className="flex items-center gap-4">
                         <VentureMonogram name={venture.name} logoUrl={venture.logo_url} />
                         <div>
-                          <p className="font-mono text-xs text-[#FFC766]">
+                          <p className="font-mono text-xs text-accent">
                             {num} · {venture.industry}
                           </p>
-                          <h2 className="mt-1 font-editorial text-3xl font-semibold text-white sm:text-4xl">
+                          <h2 className="mt-1 font-editorial text-3xl font-semibold text-ink sm:text-4xl">
                             {venture.name}
                           </h2>
                         </div>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A9B8CC]">
-                        <span className="text-white">Role: {venture.my_role}</span>
+                      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                        <span className="font-medium text-ink">Role: {venture.my_role}</span>
                         <span aria-hidden="true">·</span>
                         <span>Status: {venture.status}</span>
                         {venture.founded_date ? (
@@ -75,7 +75,7 @@ export function VenturesPage() {
                         ) : null}
                       </div>
 
-                      <p className="mt-5 text-base leading-relaxed text-[#A9B8CC]">
+                      <p className="mt-5 text-base leading-relaxed text-muted">
                         {venture.description}
                       </p>
 
@@ -86,7 +86,7 @@ export function VenturesPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             data-cursor="OPEN"
-                            className="inline-flex items-center gap-2 border border-[#FFA619]/50 px-5 py-2.5 text-xs font-semibold text-[#FFC766] transition-colors hover:bg-[#FFA619] hover:text-[#040F1C]"
+                            className="inline-flex items-center gap-2 border border-[#FFA619]/60 px-5 py-2.5 text-xs font-semibold text-accent transition-colors hover:bg-[#FFA619] hover:text-[#040F1C]"
                           >
                             <span>Visit Website</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,16 +95,16 @@ export function VenturesPage() {
                       ) : null}
                     </div>
 
-                    <div className="flex flex-col justify-between border-t border-white/10 pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                    <div className="flex flex-col justify-between border-t border-line pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
                       {venture.product_direction.length > 0 ? (
                         <div>
-                          <h3 className="font-mono text-xs text-[#FFC766]">
+                          <h3 className="font-mono text-xs text-accent">
                             Key Product Direction
                           </h3>
-                          <ul className="mt-4 space-y-3 text-sm text-[#A9B8CC]">
+                          <ul className="mt-4 space-y-3 text-sm text-muted">
                             {venture.product_direction.map((item, i) => (
                               <li key={`${item}-${i}`} className="flex items-start gap-3">
-                                <span className="font-mono text-[11px] tabular-nums text-white/45">
+                                <span className="font-mono text-[11px] tabular-nums text-muted/75">
                                   {String(i + 1).padStart(2, '0')}
                                 </span>
                                 <span>{item}</span>
@@ -115,8 +115,8 @@ export function VenturesPage() {
                       ) : null}
 
                       {relatedProjects.length > 0 ? (
-                        <div className="mt-8 border-t border-white/10 pt-6">
-                          <p className="font-mono text-[11px] text-[#A9B8CC]">
+                        <div className="mt-8 border-t border-line pt-6">
+                          <p className="font-mono text-[11px] text-muted">
                             Related Published Work
                           </p>
                           <div className="mt-3 space-y-2">
@@ -124,7 +124,7 @@ export function VenturesPage() {
                               <Link
                                 key={proj.id}
                                 to={`/projects/${proj.slug}`}
-                                className="flex items-center justify-between text-sm text-white transition-colors hover:text-[#FFC766]"
+                                className="flex items-center justify-between text-sm text-ink transition-colors hover:text-accent"
                               >
                                 <span>{proj.title}</span>
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -141,57 +141,57 @@ export function VenturesPage() {
           })}
         </div>
 
-        {/* Database-Driven Venture Timeline (Only displays verified dates, never invented milestones) */}
-        <section className="mt-24 border-t border-white/10 pt-14">
+        {/* Database-Driven Venture Timeline */}
+        <section className="mt-24 border-t border-line pt-14">
           <Reveal>
-            <p className="font-mono text-xs text-[#FFC766]">Interconnected Ecosystem</p>
-            <h2 className="mt-3 font-editorial text-3xl font-semibold text-white sm:text-4xl">
+            <p className="font-mono text-xs text-accent">Interconnected Ecosystem</p>
+            <h2 className="mt-3 font-editorial text-3xl font-semibold text-ink sm:text-4xl">
               How the Ventures Connect
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A9B8CC]">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
               Faiiya Tech Solutions serves as the engineering and product studio anchor, powering software builds, AI automation, and emerging product initiatives across fashion-tech and regional commerce.
             </p>
           </Reveal>
 
           {datedVentures.length > 0 ? (
-            <div className="mt-10 border-t border-white/10">
+            <div className="mt-10 border-t border-line">
               {datedVentures.map((v) => (
                 <div
                   key={v.id}
-                  className="grid gap-4 border-b border-white/10 py-6 sm:grid-cols-12 sm:items-baseline"
+                  className="grid gap-4 border-b border-line py-6 sm:grid-cols-12 sm:items-baseline"
                 >
-                  <span className="font-mono text-xs tabular-nums text-[#FFC766] sm:col-span-3">
+                  <span className="font-mono text-xs tabular-nums text-accent sm:col-span-3">
                     {formatDisplayDate(v.founded_date)}
                   </span>
-                  <span className="font-editorial text-2xl text-white sm:col-span-4">
+                  <span className="font-editorial text-2xl text-ink sm:col-span-4">
                     {v.name}
                   </span>
-                  <span className="text-sm text-[#A9B8CC] sm:col-span-5">
+                  <span className="text-sm text-muted sm:col-span-5">
                     {v.my_role} · {v.industry}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="mt-10 grid gap-px bg-white/10 md:grid-cols-3">
-              <div className="bg-[#040F1C] p-7">
-                <p className="font-mono text-xs text-[#FFC766]">01 · Studio &amp; Engineering</p>
-                <p className="mt-2 font-editorial text-2xl text-white">Faiiya Tech Solutions</p>
-                <p className="mt-2 text-sm text-[#A9B8CC]">
+            <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+              <div className="bg-surface p-7">
+                <p className="font-mono text-xs text-accent">01 · Studio &amp; Engineering</p>
+                <p className="mt-2 font-editorial text-2xl text-ink">Faiiya Tech Solutions</p>
+                <p className="mt-2 text-sm text-muted">
                   Core software engineering, AI automation, client delivery, and product incubation.
                 </p>
               </div>
-              <div className="bg-[#040F1C] p-7">
-                <p className="font-mono text-xs text-[#FFC766]">02 · Vertical Fashion-Tech</p>
-                <p className="mt-2 font-editorial text-2xl text-white">Sewit NG Ventures</p>
-                <p className="mt-2 text-sm text-[#A9B8CC]">
+              <div className="bg-surface p-7">
+                <p className="font-mono text-xs text-accent">02 · Vertical Fashion-Tech</p>
+                <p className="mt-2 font-editorial text-2xl text-ink">Sewit NG Ventures</p>
+                <p className="mt-2 text-sm text-muted">
                   Reimagining bespoke tailoring connections, AI-assisted fitting, and fabric commerce.
                 </p>
               </div>
-              <div className="bg-[#040F1C] p-7">
-                <p className="font-mono text-xs text-[#FFC766]">03 · Regional Commerce</p>
-                <p className="mt-2 font-editorial text-2xl text-white">Emily Shopping Mall</p>
-                <p className="mt-2 text-sm text-[#A9B8CC]">
+              <div className="bg-surface p-7">
+                <p className="font-mono text-xs text-accent">03 · Regional Commerce</p>
+                <p className="mt-2 font-editorial text-2xl text-ink">Emily Shopping Mall</p>
+                <p className="mt-2 text-sm text-muted">
                   Multi-vendor e-commerce infrastructure tailored for Ekiti and western Nigeria.
                 </p>
               </div>

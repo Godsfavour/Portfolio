@@ -69,9 +69,9 @@ export function AdminProfilePage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-white/10 pb-6">
-        <p className="font-mono text-xs text-[#FFC766]">Personal Brand</p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold text-white">
+      <div className="border-b border-line pb-6">
+        <p className="font-mono text-xs text-accent">Personal Brand</p>
+        <h1 className="mt-2 font-editorial text-3xl font-semibold text-ink">
           Profile, Portrait &amp; Biography
         </h1>
       </div>
@@ -86,7 +86,7 @@ export function AdminProfilePage() {
             className="aspect-[4/5] w-full"
           />
 
-          <label className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#FFA619]/60 bg-[#FFA619]/10 px-4 py-3 text-xs font-semibold text-[#FFC766] hover:bg-[#FFA619] hover:text-[#040F1C]">
+          <label className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#FFA619]/65 bg-[#FFA619]/12 px-4 py-3 text-xs font-semibold text-accent hover:bg-[#FFA619] hover:text-[#040F1C]">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{uploadingPhoto ? 'Uploading Portrait...' : 'Upload Professional Photograph'}</span>
             <input
@@ -104,21 +104,21 @@ export function AdminProfilePage() {
                 setForm((p) => ({ ...p, profile_image: null }));
                 await updateProfile({ profile_image: null });
               }}
-              className="w-full text-center text-xs text-[#A9B8CC] hover:text-red-300"
+              className="w-full text-center text-xs text-muted hover:text-red-600 dark:hover:text-red-300"
             >
               Remove current photograph
             </button>
           ) : null}
 
-          <div className="border border-white/10 bg-[#061425] p-5">
-            <div className="flex items-center gap-2 text-xs font-medium text-white">
-              <FileText className="h-4 w-4 text-[#FFC766]" aria-hidden="true" />
+          <div className="border border-line bg-surface p-5">
+            <div className="flex items-center gap-2 text-xs font-medium text-ink">
+              <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
               <span>Downloadable CV (PDF, max 10 MB)</span>
             </div>
-            <p className="mt-2 text-xs text-[#A9B8CC]">
+            <p className="mt-2 text-xs text-muted">
               {form.cv_file ? 'A PDF CV is currently attached.' : 'No CV uploaded yet.'}
             </p>
-            <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-white/20 px-3 py-2.5 text-xs text-white hover:border-[#FFA619]">
+            <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-line-strong px-3 py-2.5 text-xs text-ink hover:border-[#FFA619]">
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{uploadingCv ? 'Uploading CV...' : 'Upload PDF CV'}</span>
               <input
@@ -134,89 +134,89 @@ export function AdminProfilePage() {
         {/* Right: Editable Fields */}
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="space-y-5 border border-white/10 bg-[#061425] p-6 sm:p-8 lg:col-span-8"
+          className="space-y-5 border border-line bg-surface p-6 sm:p-8 lg:col-span-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Full Name</label>
+              <label className="block text-xs text-muted">Full Name</label>
               <input
                 type="text"
                 value={form.full_name}
                 onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Location</label>
+              <label className="block text-xs text-muted">Location</label>
               <input
                 type="text"
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">Email</label>
+              <label className="block text-xs text-muted">Email</label>
               <input
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A9B8CC]">WhatsApp / Phone</label>
+              <label className="block text-xs text-muted">WhatsApp / Phone</label>
               <input
                 type="text"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Professional Headline</label>
+            <label className="block text-xs text-muted">Professional Headline</label>
             <input
               type="text"
               value={form.headline}
               onChange={(e) => setForm({ ...form, headline: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Homepage Positioning Statement</label>
+            <label className="block text-xs text-muted">Homepage Positioning Statement</label>
             <textarea
               rows={2}
               value={form.positioning_statement}
               onChange={(e) => setForm({ ...form, positioning_statement: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Editorial Philosophy Copy</label>
+            <label className="block text-xs text-muted">Editorial Philosophy Copy</label>
             <textarea
               rows={4}
               value={form.philosophy_statement}
               onChange={(e) => setForm({ ...form, philosophy_statement: e.target.value })}
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-[#A9B8CC]">Full Personal Biography</label>
+            <label className="block text-xs text-muted">Full Personal Biography</label>
             <textarea
               rows={6}
               value={form.biography}
               onChange={(e) => setForm({ ...form, biography: e.target.value })}
               placeholder="Write your verified personal biography here when ready..."
-              className="mt-1.5 w-full border border-white/15 bg-[#040F1C] px-3.5 py-2.5 text-sm text-white placeholder:text-white/30"
+              className="mt-1.5 w-full border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60"
             />
           </div>
 
-          {notice ? <p className="text-xs text-[#FFC766]">{notice}</p> : null}
+          {notice ? <p className="text-xs text-accent">{notice}</p> : null}
 
           <button
             type="submit"

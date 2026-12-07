@@ -1,6 +1,53 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* Semantic Light Editorial Theme (default when .dark is absent) */
+:root {
+  --theme-canvas: #F6F8FB;
+  --theme-surface: #FFFFFF;
+  --theme-surface-alt: #EDF2F8;
+  --theme-chrome: #EBF0F7;
+  --theme-active-bg: #E3ECF7;
+  --theme-ink: #071A2F;
+  --theme-ink-soft: #223854;
+  --theme-muted: #4D627D;
+  --theme-accent: #9A5800;
+  --theme-border: rgba(7, 26, 47, 0.12);
+  --theme-border-strong: rgba(7, 26, 47, 0.22);
+  --theme-scrollbar-track: rgba(7, 26, 47, 0.06);
+  color-scheme: light;
+}
+
+/* Semantic Dark Editorial Theme (default experience via <html class="dark">) */
+.dark {
+  --theme-canvas: #040F1C;
+  --theme-surface: #061425;
+  --theme-surface-alt: #071A2F;
+  --theme-chrome: #030B15;
+  --theme-active-bg: #07294D;
+  --theme-ink: #FFFFFF;
+  --theme-ink-soft: rgba(255, 255, 255, 0.88);
+  --theme-muted: #A9B8CC;
+  --theme-accent: #FFC766;
+  --theme-border: rgba(255, 255, 255, 0.10);
+  --theme-border-strong: rgba(255, 255, 255, 0.18);
+  --theme-scrollbar-track: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-alt: var(--theme-surface-alt);
+  --color-chrome: var(--theme-chrome);
+  --color-active-bg: var(--theme-active-bg);
+  --color-ink: var(--theme-ink);
+  --color-ink-soft: var(--theme-ink-soft);
+  --color-muted: var(--theme-muted);
+  --color-accent: var(--theme-accent);
+  --color-line: var(--theme-border);
+  --color-line-strong: var(--theme-border-strong);
+
   --color-navy-deep: #040F1C;
   --color-navy-surface: #071A2F;
   --color-navy-primary: #07294D;
@@ -16,18 +63,18 @@
 
 @layer base {
   html {
-    background-color: #040F1C;
-    color: #FFFFFF;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     font-family: var(--font-sans);
     letter-spacing: 0.01em;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #040F1C;
-    color: #FFFFFF;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     overflow-x: hidden;
     min-height: 100dvh;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1, h2, h3, .font-editorial {
@@ -47,7 +94,7 @@
 
 /* Subtle editorial film grain overlay (pure SVG data URI, zero external requests) */
 .editorial-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
 }
 
 /* Fluid editorial scale helpers */
@@ -71,16 +118,16 @@
 /* Horizontal showcase scrollbar styling */
 .showcase-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 166, 25, 0.35) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(255, 166, 25, 0.45) var(--theme-scrollbar-track);
 }
 .showcase-scroll::-webkit-scrollbar {
   height: 5px;
 }
 .showcase-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--theme-scrollbar-track);
 }
 .showcase-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 166, 25, 0.4);
+  background: rgba(255, 166, 25, 0.48);
   border-radius: 9999px;
 }
 

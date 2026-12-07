@@ -62,8 +62,23 @@
         ]
       }
     </script>
+    <!-- Pre-hydration theme sync (defaults to dark, respects saved user choice) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gi_theme_v1');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#F6F8FB');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#040F1C] text-white antialiased selection:bg-[#FFA619]/30 selection:text-white">
+  <body class="bg-canvas text-ink antialiased selection:bg-[#FFA619]/30 selection:text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
